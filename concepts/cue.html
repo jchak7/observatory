@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cue Modern — concept boards</title>
+<style>
+/* ───── Cue Modern (Build Bible §7): dark-first, neutral ramp + ONE accent, Inter / JetBrains Mono,
+   type 12/13/14/16/20/24/32, spacing 4-base, radius 6/10/16, 2 elevations, borders do the separation. ───── */
+@font-face { font-family: 'Inter'; font-weight: 400; src: url('../assets/fonts/inter-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 500; src: url('../assets/fonts/inter-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 600; src: url('../assets/fonts/inter-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 400; src: url('../assets/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 500; src: url('../assets/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
+:root {
+  --bg: #0b0b0d; --surface: #121214; --surface-2: #17171a; --border: #222226; --border-2: #2c2c32;
+  --text: #f2f2f3; --text-muted: #9a9aa3; --text-faint: #65656e;
+  --accent: #f08a6a; --accent-ink: #1a0f0b; --accent-soft: rgba(240,138,106,.14);
+  --positive: #4cc38a; --warning: #e5b454; --danger: #ef5f6c;
+  --sans: 'Inter', system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --r6: 6px; --r10: 10px; --r16: 16px;
+  --e1: 0 1px 0 rgba(255,255,255,.04) inset, 0 1px 2px rgba(0,0,0,.4);
+  --e2: 0 1px 0 rgba(255,255,255,.06) inset, 0 24px 60px -24px rgba(0,0,0,.9), 0 0 0 1px rgba(0,0,0,.6);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #000; color: var(--text); font-family: var(--sans); font-size: 13px; line-height: 1.45; -webkit-font-smoothing: antialiased; font-feature-settings: 'cv11', 'ss01', 'calt'; }
+.board { position: relative; width: 1600px; height: 1000px; overflow: hidden; background: var(--bg); margin: 0 0 24px; }
+.tag { position: absolute; z-index: 50; left: 20px; bottom: 16px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-faint); display: flex; align-items: center; gap: 10px; }
+.tag i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.tag b { color: var(--text-muted); font-weight: 500; }
+.board:has(.shell) .tag { left: 264px; }
+.mono { font-family: var(--mono); }
+.muted { color: var(--text-muted); } .faint { color: var(--text-faint); }
+kbd { font-family: var(--mono); font-size: 10.5px; color: var(--text-muted); background: var(--surface-2); border: 1px solid var(--border-2); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; }
+
+/* primitives */
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: var(--r6); font-size: 13px; font-weight: 500; border: 1px solid var(--border-2); background: var(--surface-2); color: var(--text); box-shadow: var(--e1); white-space: nowrap; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.btn.ghost { background: transparent; border-color: transparent; box-shadow: none; color: var(--text-muted); }
+.btn.sm { height: 26px; padding: 0 9px; font-size: 12px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 999px; font-size: 11.5px; font-weight: 500; border: 1px solid var(--border-2); color: var(--text-muted); background: var(--surface-2); white-space: nowrap; }
+.chip i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.chip.acc { color: var(--accent); border-color: rgba(240,138,106,.4); background: var(--accent-soft); }
+.chip.pos { color: var(--positive); border-color: rgba(76,195,138,.4); background: rgba(76,195,138,.1); }
+.chip.warn { color: var(--warning); border-color: rgba(229,180,84,.4); background: rgba(229,180,84,.1); }
+.chip.dan { color: var(--danger); border-color: rgba(239,95,108,.4); background: rgba(239,95,108,.1); }
+.chip.mono { font-family: var(--mono); font-weight: 400; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r10); box-shadow: var(--e1); }
+.field { height: 34px; border-radius: var(--r6); border: 1px solid var(--border-2); background: var(--bg); padding: 0 10px; display: flex; align-items: center; gap: 8px; color: var(--text-faint); font-size: 13px; }
+.field.focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); color: var(--text); }
+.seg { display: inline-flex; padding: 2px; border-radius: var(--r6); border: 1px solid var(--border); background: var(--bg); gap: 2px; }
+.seg span { padding: 4px 10px; border-radius: 4px; font-size: 12px; color: var(--text-muted); font-weight: 500; }
+.seg span.on { background: var(--surface-2); color: var(--text); box-shadow: var(--e1); }
+.toggle { width: 34px; height: 20px; border-radius: 999px; background: var(--border-2); position: relative; flex: none; }
+.toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #d7d7dc; }
+.toggle.on { background: var(--accent); } .toggle.on::after { left: 16px; background: #fff; }
+.label { font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-faint); }
+.h1 { font-size: 20px; font-weight: 600; letter-spacing: -.015em; line-height: 1.2; }
+.h2 { font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+.sk { background: linear-gradient(90deg, var(--surface-2), var(--border), var(--surface-2)); background-size: 200% 100%; border-radius: 4px; height: 12px; }
+.mark { width: 24px; height: 24px; border-radius: 7px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 700; font-size: 13px; letter-spacing: -.02em; }
+.bars { display: flex; align-items: center; gap: 3px; height: 16px; }
+.bars i { width: 3px; border-radius: 2px; background: var(--accent); display: block; }
+
+/* shell */
+.shell { position: absolute; inset: 0; display: grid; grid-template-columns: 236px 1fr; }
+.side { border-right: 1px solid var(--border); background: var(--surface); padding: 18px 14px; display: flex; flex-direction: column; gap: 6px; }
+.side .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; padding: 2px 6px 14px; }
+.side .section { padding: 14px 8px 6px; }
+.nav { display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 8px; border-radius: var(--r6); color: var(--text-muted); font-weight: 500; }
+.nav.on { background: var(--surface-2); color: var(--text); box-shadow: var(--e1); }
+.nav svg { width: 15px; height: 15px; color: var(--text-faint); } .nav.on svg { color: var(--accent); }
+.side .spacer { flex: 1; }
+.credits { border: 1px solid var(--border); border-radius: var(--r10); padding: 12px; background: var(--bg); }
+.credits .meter { height: 4px; border-radius: 2px; background: var(--border); margin: 10px 0 8px; overflow: hidden; } .credits .meter i { display: block; width: 68%; height: 100%; background: var(--accent); }
+.account { display: flex; align-items: center; gap: 10px; padding: 10px 6px 0; }
+.avatar { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #3b3b44, #6a6a78); display: grid; place-items: center; font-size: 11px; font-weight: 600; }
+.main { position: relative; padding: 0; display: flex; flex-direction: column; }
+.topbar { height: 60px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 28px; }
+.topbar .title { display: flex; flex-direction: column; } .topbar .title span { color: var(--text-muted); font-size: 12.5px; }
+.content { padding: 24px 28px; display: grid; gap: 16px; }
+
+/* table */
+.table { border: 1px solid var(--border); border-radius: var(--r10); overflow: hidden; background: var(--surface); }
+.tr { display: grid; grid-template-columns: 1.6fr .8fr .9fr .6fr .6fr .8fr 40px; align-items: center; gap: 12px; padding: 0 16px; height: 46px; border-top: 1px solid var(--border); }
+.tr.head { height: 38px; border-top: 0; background: var(--surface-2); } .tr.head div { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-faint); }
+.tr.hover { background: var(--surface-2); }
+.tr .t { font-weight: 500; display: flex; align-items: center; gap: 10px; } .tr .t small { color: var(--text-muted); font-weight: 400; font-family: var(--mono); font-size: 11px; }
+.plat { width: 18px; height: 18px; border-radius: 5px; background: var(--surface-2); border: 1px solid var(--border-2); display: inline-grid; place-items: center; font-size: 9px; font-weight: 700; color: var(--text-muted); }
+
+/* overlay */
+.call { position: absolute; inset: 0; background: radial-gradient(70% 60% at 30% 40%, #1a1a1f, #0e0e11 70%); }
+.tiles { position: absolute; left: 64px; top: 90px; right: 560px; bottom: 150px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.tile { border-radius: 14px; background: #15151a; border: 1px solid #202026; position: relative; overflow: hidden; }
+.tile::before { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 50% at 50% 60%, rgba(255,255,255,.05), transparent 70%); }
+.tile .who { position: absolute; left: 14px; bottom: 12px; font-size: 12px; color: #c9c9d0; background: rgba(0,0,0,.45); padding: 4px 8px; border-radius: 6px; }
+.tile .face { position: absolute; left: 50%; top: 46%; transform: translate(-50%,-50%); width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; font-size: 30px; font-weight: 600; color: #e8e8ee; }
+.tile.speaking { border-color: #3a3a44; box-shadow: 0 0 0 2px rgba(255,255,255,.08); }
+.callbar { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); display: flex; gap: 10px; }
+.callbar span { width: 44px; height: 44px; border-radius: 12px; background: #1c1c22; border: 1px solid #2a2a31; display: grid; place-items: center; color: #9a9aa3; } .callbar span.end { background: #c0394a; border-color: #d0485a; width: 72px; color: #fff; }
+.ov { position: absolute; right: 56px; top: 72px; width: 448px; height: 760px; background: rgba(18,18,20,.97); border: 1px solid var(--border-2); border-radius: var(--r16); box-shadow: var(--e2); display: flex; flex-direction: column; overflow: hidden; }
+.ov .hd { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+.ov .hd .name { font-weight: 600; font-size: 13px; }
+.ov .pane { padding: 14px 16px; border-bottom: 1px solid var(--border); }
+.ov .pane .label { margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+.line { display: grid; grid-template-columns: 86px 1fr; gap: 10px; font-family: var(--mono); font-size: 12px; line-height: 1.55; color: var(--text-muted); padding: 4px 0; }
+.line b { font-weight: 500; color: var(--text-faint); } .line.q { color: var(--text); border-left: 2px solid var(--accent); padding-left: 10px; margin-left: -12px; background: linear-gradient(90deg, var(--accent-soft), transparent 60%); border-radius: 0 6px 6px 0; }
+.answer { font-size: 14px; line-height: 1.6; color: var(--text); }
+.answer .fade { color: transparent; background: linear-gradient(90deg, var(--text), rgba(242,242,243,.15)); -webkit-background-clip: text; background-clip: text; }
+.caret { display: inline-block; width: 2px; height: 15px; background: var(--accent); vertical-align: -2px; margin-left: 2px; }
+.ov .ctl { margin-top: auto; padding: 12px 14px; display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--border); background: var(--surface); }
+.src { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+/* modal */
+.scrim { position: absolute; inset: 0; background: rgba(0,0,0,.55); backdrop-filter: blur(3px); }
+.modal { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 820px; background: var(--surface); border: 1px solid var(--border-2); border-radius: var(--r16); box-shadow: var(--e2); overflow: hidden; }
+.modal .mh { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; border-bottom: 1px solid var(--border); }
+.stepper { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--text-muted); }
+.stepper .n { width: 20px; height: 20px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 11px; font-weight: 600; border: 1px solid var(--border-2); margin-right: 6px; }
+.stepper .done .n { background: var(--positive); color: #062b19; border-color: transparent; } .stepper .cur { color: var(--text); } .stepper .cur .n { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.stepper i { width: 28px; height: 1px; background: var(--border-2); display: inline-block; }
+.mb { padding: 22px; display: grid; gap: 22px; }
+.row { display: grid; grid-template-columns: 180px 1fr; gap: 20px; align-items: start; }
+.row .k { font-weight: 500; padding-top: 6px; } .row .k small { display: block; color: var(--text-muted); font-weight: 400; font-size: 12px; margin-top: 2px; }
+.opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.opt { border: 1px solid var(--border-2); border-radius: var(--r10); padding: 12px; background: var(--bg); } .opt.on { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.opt b { display: block; font-weight: 600; font-size: 13px; } .opt span { color: var(--text-muted); font-size: 12px; display: block; margin-top: 4px; } .opt .mono { margin-top: 8px; font-size: 11px; color: var(--text-faint); display: block; }
+.tg { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--border); } .tg:first-child { border-top: 0; padding-top: 0; }
+.tg b { font-weight: 500; display: block; } .tg small { color: var(--text-muted); display: block; margin-top: 2px; }
+.mf { display: flex; align-items: center; justify-content: space-between; padding: 16px 22px; border-top: 1px solid var(--border); background: var(--surface-2); }
+
+/* kb */
+.two { display: grid; grid-template-columns: 1.15fr .85fr; gap: 16px; }
+.drop { border: 1px dashed var(--border-2); border-radius: var(--r10); padding: 26px; text-align: center; color: var(--text-muted); background: var(--bg); }
+.drop b { display: block; color: var(--text); font-weight: 500; margin-bottom: 4px; }
+.doc { display: grid; grid-template-columns: 34px 1fr auto auto; gap: 12px; align-items: center; padding: 10px 14px; border-top: 1px solid var(--border); }
+.doc .ic { width: 34px; height: 34px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border-2); display: grid; place-items: center; font-family: var(--mono); font-size: 9.5px; color: var(--text-muted); }
+.doc .nm { font-weight: 500; } .doc .nm small { display: block; color: var(--text-muted); font-weight: 400; font-size: 12px; margin-top: 1px; }
+.prog { width: 120px; height: 4px; border-radius: 2px; background: var(--border); overflow: hidden; } .prog i { display: block; height: 100%; width: 64%; background: var(--accent); }
+.empty { border: 1px dashed var(--border-2); border-radius: var(--r10); padding: 36px 20px; text-align: center; color: var(--text-muted); display: grid; gap: 10px; justify-items: center; }
+.empty .ico { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--border-2); display: grid; place-items: center; color: var(--text-faint); background: var(--surface-2); }
+
+/* mock interview */
+.mi { display: grid; grid-template-columns: 1.1fr .9fr; gap: 16px; }
+.ring { position: relative; width: 84px; height: 84px; border-radius: 50%; background: conic-gradient(var(--accent) 0 62%, var(--border) 62% 100%); display: grid; place-items: center; }
+.ring::before { content: ''; position: absolute; inset: 6px; border-radius: 50%; background: var(--surface); } .ring b { position: relative; font-family: var(--mono); font-size: 15px; font-weight: 500; }
+.score { display: grid; grid-template-columns: 110px 1fr 44px; gap: 12px; align-items: center; padding: 8px 0; font-size: 12.5px; }
+.score .bar { height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; } .score .bar i { display: block; height: 100%; background: var(--accent); }
+.score b { font-family: var(--mono); font-weight: 500; text-align: right; }
+.tip { display: flex; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 12.5px; line-height: 1.5; } .tip i { width: 6px; height: 6px; border-radius: 50%; background: var(--warning); margin-top: 7px; flex: none; }
+
+/* states */
+.states { padding: 72px 64px 0; display: grid; gap: 22px; }
+.states .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.state { height: 300px; display: flex; flex-direction: column; } .state .sh { padding: 12px 14px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; } .state .sb { flex: 1; padding: 14px; display: grid; place-items: center; text-align: center; color: var(--text-muted); font-size: 12.5px; }
+.state .sb b { display: block; color: var(--text); font-weight: 500; margin-bottom: 4px; }
+.state .rows { width: 100%; display: grid; gap: 12px; align-self: start; } .state .rows div { display: grid; grid-template-columns: 24px 1fr 60px; gap: 10px; align-items: center; } .state .rows .sk.c { height: 24px; width: 24px; border-radius: 6px; }
+.toast { display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: var(--r10); background: var(--surface-2); border: 1px solid var(--border-2); box-shadow: var(--e2); font-size: 12.5px; }
+</style>
+</head>
+<body>
+
+<!-- ───── 01 Live overlay ───── -->
+<section class="board" id="b1">
+  <div class="tag"><i></i><b>Concept · Wave 0</b> — design intent, not a shipped screen</div>
+  <div class="call">
+    <div class="tiles">
+      <div class="tile speaking"><div class="face" style="background:linear-gradient(135deg,#2f3a55,#53607f)">PR</div><div class="who">Priya R. · Hiring manager</div></div>
+      <div class="tile"><div class="face" style="background:linear-gradient(135deg,#3b3b44,#5e5e6c)">JC</div><div class="who">You</div></div>
+      <div class="tile"><div class="face" style="background:linear-gradient(135deg,#4a3a55,#6e5a7f)">DK</div><div class="who">Dan K. · Engineering</div></div>
+      <div class="tile"><div class="face" style="background:linear-gradient(135deg,#2e4a44,#4f7a70)">+2</div><div class="who">Recruiting</div></div>
+    </div>
+    <div class="callbar"><span>🎙</span><span>▣</span><span>⇪</span><span>⋯</span><span class="end">✕</span></div>
+  </div>
+  <aside class="ov">
+    <div class="hd">
+      <span class="mark">C</span><span class="name">Cue</span>
+      <span class="chip acc"><i></i>Listening</span>
+      <span class="chip">◌ Hidden from screen share</span>
+      <span class="mono faint" style="margin-left:auto;font-size:11px">14:32</span>
+    </div>
+    <div class="pane">
+      <div class="label"><span>Transcript · live</span><span class="bars"><i style="height:6px"></i><i style="height:12px"></i><i style="height:16px"></i><i style="height:9px"></i><i style="height:13px"></i><i style="height:5px"></i></span></div>
+      <div class="line"><b>Dan K.</b><span>…and the second half of the loop is behavioural. Over to you, Priya.</span></div>
+      <div class="line"><b>Priya R.</b><span>Thanks. Jay, I want to start with something concrete.</span></div>
+      <div class="line q"><b>Priya R.</b><span>Tell me about a time you had to push back on a product decision — what did you do, and what happened?</span></div>
+    </div>
+    <div class="pane" style="flex:1">
+      <div class="label"><span>Suggested answer</span><span class="mono" style="letter-spacing:0;text-transform:none;color:var(--text-faint)">1.9 s to first token</span></div>
+      <p class="answer">At Amazon I was asked to approve a Fire TV listing audit that marked an app <em>clean</em> on a single screenshot check. I pushed back because the policy required two independent signals. I showed the team three prior cases where one signal had passed apps that were later suppressed, proposed a second automated check, and offered to own it. <span class="fade">We shipped it in two weeks and the false-pass rate dropped by</span><span class="caret"></span></p>
+      <div class="src"><span class="chip mono">résumé · Amazon §2</span><span class="chip mono">JD · "ownership"</span><span class="chip mono">notes · STAR</span></div>
+    </div>
+    <div class="ctl">
+      <span class="seg"><span class="on">Concise</span><span>Detailed</span></span>
+      <span class="btn sm">Analyze screen <kbd>⌥S</kbd></span>
+      <span class="btn sm ghost">Mute <kbd>⌥M</kbd></span>
+      <span class="btn sm ghost" style="margin-left:auto">Pin</span><span class="btn sm ghost">—</span>
+    </div>
+  </aside>
+</section>
+
+<!-- ───── 02 Dashboard · Call sessions ───── -->
+<section class="board" id="b2">
+  <div class="tag"><i></i><b>Concept · Wave 0</b></div>
+  <div class="shell">
+    <aside class="side">
+      <div class="brand"><span class="mark">C</span>Cue</div>
+      <span class="btn primary" style="justify-content:center">+ New session</span>
+      <div class="section label">Call assistant</div>
+      <div class="nav on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 11h8M8 15h5"/></svg>Sessions</div>
+      <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l5 5v13H6z"/><path d="M14 3v6h6"/></svg>Résumés</div>
+      <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Documents</div>
+      <div class="section label">Prepare</div>
+      <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Mock interview</div>
+      <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M4 20l4-1L19 8l-3-3L5 16z"/></svg>Résumé maker</div>
+      <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Headshots</div>
+      <div class="spacer"></div>
+      <div class="credits"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-weight:600">412 credits</b><span class="faint mono" style="font-size:11px">never expire</span></div><div class="meter"><i></i></div><span class="btn sm" style="width:100%;justify-content:center">Buy credits</span></div>
+      <div class="account"><span class="avatar">JC</span><div style="line-height:1.25"><div style="font-weight:500">Jay Chak</div><div class="muted" style="font-size:11.5px">Pro · monthly</div></div><span class="faint" style="margin-left:auto">⋯</span></div>
+    </aside>
+    <main class="main">
+      <div class="topbar"><div class="title"><b class="h2">Call sessions</b><span>Every call — its transcript, answers and notes. Opt in before anything is kept.</span></div>
+        <div style="display:flex;gap:10px;align-items:center"><div class="field" style="width:260px">⌕ Search sessions <span class="mono faint" style="margin-left:auto;font-size:11px">⌘K</span></div><span class="seg"><span class="on">Table</span><span>Cards</span></span><span class="btn primary">+ New session</span></div></div>
+      <div class="content">
+        <div style="display:flex;gap:8px;align-items:center"><span class="chip acc"><i></i>All · 14</span><span class="chip">Ready · 9</span><span class="chip">Processing · 1</span><span class="chip">Drafts · 3</span><span class="chip">Failed · 1</span><span class="faint" style="margin-left:auto;font-size:12px">Sorted by <b class="muted" style="font-weight:500">most recent</b> ↓</span></div>
+        <div class="table">
+          <div class="tr head"><div>Session</div><div>Platform</div><div>When</div><div>Duration</div><div>Answers</div><div>Status</div><div></div></div>
+          <div class="tr hover"><div class="t"><span class="plat">Z</span>Senior QA Engineer — loop 2 <small>résumé · JD</small></div><div class="muted">Zoom</div><div class="muted">Today · 14:00</div><div class="mono muted">52:10</div><div class="mono">11</div><div><span class="chip pos"><i></i>Ready</span></div><div class="faint">⋯</div></div>
+          <div class="tr"><div class="t"><span class="plat">M</span>Design review — Fire TV HUD <small>notes</small></div><div class="muted">Meet</div><div class="muted">Yesterday</div><div class="mono muted">31:48</div><div class="mono">6</div><div><span class="chip acc"><i></i>Processing</span></div><div class="faint">⋯</div></div>
+          <div class="tr"><div class="t"><span class="plat">T</span>Customer discovery — LeadShala <small>pitch deck</small></div><div class="muted">Teams</div><div class="muted">Mon</div><div class="mono muted">44:02</div><div class="mono">8</div><div><span class="chip pos"><i></i>Ready</span></div><div class="faint">⋯</div></div>
+          <div class="tr"><div class="t"><span class="plat">Z</span>Hiring manager screen <small>résumé</small></div><div class="muted">Zoom</div><div class="muted">Sun</div><div class="mono muted">—</div><div class="mono">—</div><div><span class="chip"><i></i>Draft</span></div><div class="faint">⋯</div></div>
+          <div class="tr"><div class="t"><span class="plat">B</span>Mock: system design warm-up <small>mock interview</small></div><div class="muted">Browser</div><div class="muted">Sat</div><div class="mono muted">18:30</div><div class="mono">5</div><div><span class="chip pos"><i></i>Ready</span></div><div class="faint">⋯</div></div>
+          <div class="tr"><div class="t"><span class="plat">Z</span>Recruiter intro <small>no documents</small></div><div class="muted">Zoom</div><div class="muted">Fri</div><div class="mono muted">09:12</div><div class="mono">0</div><div><span class="chip dan"><i></i>Failed · STT</span></div><div class="faint">⋯</div></div>
+        </div>
+        <div class="two" style="grid-template-columns:1.2fr .8fr">
+          <div class="card" style="padding:16px 18px"><div class="label" style="margin-bottom:12px;display:flex;justify-content:space-between"><span>Latest answers · Senior QA Engineer — loop 2</span><span class="mono" style="letter-spacing:0;text-transform:none">11 answers · median 1.9 s</span></div>
+            <div style="display:grid;gap:10px">
+              <div style="display:grid;grid-template-columns:1fr 1.4fr 64px;gap:14px;align-items:start;padding:8px 0;border-top:1px solid var(--border)"><div class="muted" style="font-size:12.5px">“Tell me about a time you had to push back…”</div><div style="font-size:12.5px">At Amazon I was asked to approve a listing audit that marked an app clean on one check…</div><span class="chip mono" style="justify-self:end">1.9 s</span></div>
+              <div style="display:grid;grid-template-columns:1fr 1.4fr 64px;gap:14px;align-items:start;padding:8px 0;border-top:1px solid var(--border)"><div class="muted" style="font-size:12.5px">“How do you decide what not to test?”</div><div style="font-size:12.5px">Risk first: I rank by blast radius and reversibility, then cover the top band automatically…</div><span class="chip mono" style="justify-self:end">1.4 s</span></div>
+              <div style="display:grid;grid-template-columns:1fr 1.4fr 64px;gap:14px;align-items:start;padding:8px 0;border-top:1px solid var(--border)"><div class="muted" style="font-size:12.5px">“What would you change about our process?”</div><div style="font-size:12.5px">From the job description, the gap I would close first is the release gate…</div><span class="chip mono" style="justify-self:end">2.3 s</span></div>
+            </div></div>
+          <div class="card" style="padding:16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start">
+            <div style="grid-column:1/-1" class="label">This week</div>
+            <div><div class="mono" style="font-size:22px;font-weight:500;letter-spacing:-.02em">4 h 12 m</div><div class="muted" style="font-size:12px">listened · 6 calls</div></div>
+            <div><div class="mono" style="font-size:22px;font-weight:500;letter-spacing:-.02em">47</div><div class="muted" style="font-size:12px">answers streamed</div></div>
+            <div><div class="mono" style="font-size:22px;font-weight:500;letter-spacing:-.02em">1.8 s</div><div class="muted" style="font-size:12px">median time to first token</div></div>
+            <div><div class="mono" style="font-size:22px;font-weight:500;letter-spacing:-.02em">38</div><div class="muted" style="font-size:12px">credits used · 412 left</div></div>
+            <div style="grid-column:1/-1;height:40px;display:flex;align-items:flex-end;justify-content:space-between;padding-top:6px;border-top:1px solid var(--border)"><i style="width:9px;flex:none;height:28%;border-radius:3px 3px 1px 1px;background:var(--accent);opacity:.85;display:block"></i><i style="width:9px;flex:none;height:44%;border-radius:3px 3px 1px 1px;background:var(--accent);opacity:.85;display:block"></i><i style="width:9px;flex:none;height:36%;border-radius:3px 3px 1px 1px;background:var(--accent);opacity:.85;display:block"></i><i style="width:9px;flex:none;height:60%;border-radius:3px 3px 1px 1px;background:var(--accent);opacity:.85;display:block"></i><i style="width:9px;flex:none;height:52%;border-radius:3px 3px 1px 1px;background:var(--accent);opacity:.85;display:block"></i><i style="width:9px;flex:none;height:70%;border-radius:3px 3px 1px 1px;background:var(--accent);opacity:.85;display:block"></i><i style="width:9px;flex:none;height:48%;border-radius:3px 3px 1px 1px;background:var(--accent);opacity:.85;display:block"></i><i style="width:9px;flex:none;height:66%;border-radius:3px 3px 1px 1px;background:var(--accent);opacity:.85;display:block"></i><i style="width:9px;flex:none;height:40%;border-radius:3px 3px 1px 1px;background:var(--accent);opacity:.85;display:block"></i><i style="width:9px;flex:none;height:58%;border-radius:3px 3px 1px 1px;background:var(--accent);opacity:.85;display:block"></i><i style="width:9px;flex:none;height:74%;border-radius:3px 3px 1px 1px;background:var(--accent);opacity:.85;display:block"></i><i style="width:9px;flex:none;height:62%;border-radius:3px 3px 1px 1px;background:var(--accent);opacity:.85;display:block"></i><i style="width:9px;flex:none;height:80%;border-radius:3px 3px 1px 1px;background:var(--accent);opacity:.85;display:block"></i><i style="width:9px;flex:none;height:56%;border-radius:3px 3px 1px 1px;background:var(--accent);opacity:.85;display:block"></i></div>
+          </div>
+        </div>
+        <div class="faint" style="font-size:12px;display:flex;gap:16px"><span><kbd>N</kbd> new session</span><span><kbd>⌘K</kbd> search</span><span><kbd>?</kbd> shortcuts</span><span style="margin-left:auto">Transcripts are kept only when you opt in per session.</span></div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ───── 03 Create session wizard ───── -->
+<section class="board" id="b3">
+  <div class="tag"><i></i><b>Concept · Wave 0</b></div>
+  <div class="shell" style="opacity:.55"><aside class="side"><div class="brand"><span class="mark">C</span>Cue</div><span class="btn primary" style="justify-content:center">+ New session</span><div class="section label">Call assistant</div><div class="nav on">Sessions</div><div class="nav">Résumés</div><div class="nav">Documents</div></aside><main class="main"><div class="topbar"><div class="title"><b class="h2">Call sessions</b></div></div></main></div>
+  <div class="scrim"></div>
+  <div class="modal">
+    <div class="mh"><div><b class="h2">New session</b><div class="muted" style="font-size:12.5px">Senior QA Engineer — loop 2 · Zoom</div></div>
+      <div class="stepper"><span class="done"><span class="n">✓</span>Details</span><i></i><span class="cur"><span class="n">2</span>Preferences</span></div></div>
+    <div class="mb">
+      <div class="row"><div class="k">Model<small>Alias, not vendor — swap behind the scenes</small></div>
+        <div class="opts"><div class="opt"><b>Fast</b><span>First token under a second. Short answers.</span><span class="mono">~0.8 s · 1 credit / min</span></div><div class="opt on"><b>Balanced</b><span>Grounded in your documents. Default.</span><span class="mono">~1.9 s · 2 credits / min</span></div><div class="opt"><b>Deep</b><span>Longer reasoning for technical rounds.</span><span class="mono">~3.5 s · 4 credits / min</span></div></div></div>
+      <div class="row"><div class="k">Answer style</div><div style="display:flex;gap:10px;align-items:center"><span class="seg"><span class="on">Concise</span><span>Balanced</span><span>Detailed</span></span><span class="chip">STAR structure</span><span class="chip">First person</span><span class="chip">Plain English</span></div></div>
+      <div class="row"><div class="k">Behaviour</div><div>
+        <div class="tg"><div><b>Start on the partial transcript</b><small>Intent detection and context prefetch begin before the question ends — the reason for the 2.5 s target.</small></div><span class="toggle on"></span></div>
+        <div class="tg"><div><b>Keep the transcript after the call</b><small>Off by default. Nothing is stored unless you opt in here.</small></div><span class="toggle"></span></div>
+        <div class="tg"><div><b>Include code in answers</b><small>Monospace blocks for technical rounds.</small></div><span class="toggle"></span></div>
+      </div></div>
+      <div class="row"><div class="k">Hotkeys</div><div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--text-muted)"><span><kbd>⌥M</kbd> mute listening</span><span><kbd>⌥S</kbd> analyze screen</span><span><kbd>⌥⌫</kbd> dismiss answer</span><span><kbd>⌥↩</kbd> ask again</span></div></div>
+    </div>
+    <div class="mf"><span class="btn ghost">← Back</span><div style="display:flex;gap:10px;align-items:center"><span class="muted" style="font-size:12.5px">Next: choose where the call happens</span><span class="btn primary">Start session →</span></div></div>
+  </div>
+</section>
+
+<!-- ───── 04 Knowledge base ───── -->
+<section class="board" id="b4">
+  <div class="tag"><i></i><b>Concept · Wave 0</b></div>
+  <div class="shell">
+    <aside class="side"><div class="brand"><span class="mark">C</span>Cue</div><span class="btn primary" style="justify-content:center">+ New session</span><div class="section label">Call assistant</div><div class="nav">Sessions</div><div class="nav">Résumés</div><div class="nav on">Documents</div><div class="section label">Prepare</div><div class="nav">Mock interview</div><div class="nav">Résumé maker</div><div class="nav">Headshots</div><div class="spacer"></div><div class="credits"><b style="font-weight:600">412 credits</b><div class="meter"><i></i></div><span class="faint mono" style="font-size:11px">never expire</span></div></aside>
+    <main class="main">
+      <div class="topbar"><div class="title"><b class="h2">Documents</b><span>What Cue is allowed to ground answers in. Indexed on your machine first.</span></div><span class="btn primary">+ Add document</span></div>
+      <div class="content two">
+        <div style="display:grid;gap:16px">
+          <div class="drop"><b>Drop PDF, DOCX or Markdown</b>Up to 20 MB each · chunked and embedded locally, synced only when you say so</div>
+          <div class="card">
+            <div class="doc" style="border-top:0"><span class="ic">PDF</span><div class="nm">Amazon_QAE_Experience_2026.pdf<small>12 pages · 48 chunks · used in 9 sessions</small></div><span class="chip pos"><i></i>Indexed</span><span class="faint">⋯</span></div>
+            <div class="doc"><span class="ic">MD</span><div class="nm">STAR stories — pushback, ownership, failure<small>3 pages · 14 chunks · used in 11 sessions</small></div><span class="chip pos"><i></i>Indexed</span><span class="faint">⋯</span></div>
+            <div class="doc"><span class="ic">URL</span><div class="nm">Senior QA Engineer — job description<small>scraped 2 h ago · 9 chunks</small></div><span class="chip pos"><i></i>Indexed</span><span class="faint">⋯</span></div>
+            <div class="doc"><span class="ic">DOCX</span><div class="nm">Hawkeye — project one-pager<small>6 pages · indexing…</small></div><span class="prog"><i></i></span><span class="faint">⋯</span></div>
+            <div class="doc"><span class="ic">PDF</span><div class="nm">Elyxis — architecture notes<small>22 pages · 96 chunks · never used</small></div><span class="chip"><i></i>Idle</span><span class="faint">⋯</span></div>
+          </div>
+          <div class="card" style="padding:16px 18px"><div class="label" style="margin-bottom:12px">How an answer gets grounded</div>
+            <div style="display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr;gap:10px;align-items:center">
+              <div class="opt"><b>1 · Chunk on your machine</b><span>Documents are split and embedded locally. Nothing uploads at this step.</span><span class="mono">171 chunks · 5 files</span></div><div class="faint" style="text-align:center">→</div>
+              <div class="opt"><b>2 · Listen for the question</b><span>Intent detection runs on the partial transcript, so retrieval starts before the sentence ends.</span><span class="mono">~400 ms early</span></div><div class="faint" style="text-align:center">→</div>
+              <div class="opt on"><b>3 · Retrieve, then answer</b><span>Only the matching chunks travel with the question. The answer cites them as chips.</span><span class="mono">3–6 chunks per answer</span></div>
+            </div></div>
+        </div>
+        <div style="display:grid;gap:16px;align-content:start">
+          <div class="card" style="padding:14px"><div class="label" style="margin-bottom:10px">Résumés</div>
+            <div style="display:grid;gap:10px">
+              <div class="opt on"><b style="display:flex;align-items:center;gap:8px">Jay_Chak_Resume_2026.pdf <span class="chip acc">Default</span></b><span>Updated 3 days ago · used in 12 sessions</span></div>
+              <div class="opt"><b>Jay_Chak_QA_Lead.pdf</b><span>Older variant · used in 2 sessions</span></div>
+            </div></div>
+          <div class="card" style="padding:14px"><div class="label" style="margin-bottom:10px">Job descriptions</div>
+            <div class="empty"><span class="ico">⇲</span><div><b style="display:block;color:var(--text);font-weight:500">No job descriptions yet</b>Paste a link and Cue reads the role, team and keywords before the call.</div><span class="btn sm">Paste a job link</span></div></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ───── 05 Mock interview ───── -->
+<section class="board" id="b5">
+  <div class="tag"><i></i><b>Concept · Wave 0</b></div>
+  <div class="shell">
+    <aside class="side"><div class="brand"><span class="mark">C</span>Cue</div><span class="btn primary" style="justify-content:center">+ New session</span><div class="section label">Call assistant</div><div class="nav">Sessions</div><div class="nav">Résumés</div><div class="nav">Documents</div><div class="section label">Prepare</div><div class="nav on">Mock interview</div><div class="nav">Résumé maker</div><div class="nav">Headshots</div><div class="spacer"></div><div class="credits"><b style="font-weight:600">412 credits</b><div class="meter"><i></i></div><span class="faint mono" style="font-size:11px">never expire</span></div></aside>
+    <main class="main">
+      <div class="topbar"><div class="title"><b class="h2">Mock interview</b><span>Senior QA Engineer · behavioural round · 8 questions</span></div><div style="display:flex;gap:10px;align-items:center"><span class="chip acc"><i></i>Recording — practice only</span><span class="btn">End session</span></div></div>
+      <div class="content mi">
+        <div style="display:grid;gap:16px;align-content:start">
+          <div class="card" style="padding:18px;display:grid;grid-template-columns:1fr 84px;gap:16px;align-items:center">
+            <div><div class="label" style="margin-bottom:8px">Question 3 of 8 · behavioural</div><div class="h1">Tell me about a time you had to push back on a product decision.</div><div class="muted" style="margin-top:8px;font-size:12.5px">Aim for 90 seconds. Situation → action → result, with one number.</div></div>
+            <div class="ring"><b>01:12</b></div>
+          </div>
+          <div class="card" style="padding:16px 18px"><div class="label" style="margin-bottom:10px;display:flex;justify-content:space-between"><span>Your answer · live transcript</span><span class="bars"><i style="height:7px"></i><i style="height:14px"></i><i style="height:10px"></i><i style="height:16px"></i><i style="height:6px"></i></span></div>
+            <p class="answer mono" style="font-size:12.5px;color:var(--text-muted)">So at Amazon the team wanted to mark an app clean on one screenshot check and I, um, I didn't agree because the policy says two signals, so I pulled three past cases where that had gone wrong and <span style="color:var(--text)">proposed a second automated check and said I'd own it</span><span class="caret"></span></p></div>
+          <div style="display:flex;gap:10px"><span class="btn ghost">Skip</span><span class="btn">Retry</span><span class="btn primary" style="margin-left:auto">Next question →</span></div>
+          <div class="card" style="padding:16px 18px"><div class="label" style="margin-bottom:12px;display:flex;justify-content:space-between"><span>This round · 8 questions</span><span class="mono" style="letter-spacing:0;text-transform:none">avg 7.6 so far</span></div>
+            <div style="display:grid;grid-template-columns:repeat(8,1fr);gap:8px"><div style="border:1px solid var(--border-2);background:var(--surface-2);border-radius:8px;padding:10px 8px;text-align:center;font-size:12px"><div class="label" style="margin-bottom:6px">Q1</div><b class="mono" style="font-weight:500">7.2</b></div><div style="border:1px solid var(--border-2);background:var(--surface-2);border-radius:8px;padding:10px 8px;text-align:center;font-size:12px"><div class="label" style="margin-bottom:6px">Q2</div><b class="mono" style="font-weight:500">7.9</b></div><div style="border:1px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:10px 8px;text-align:center;font-size:12px"><div class="label" style="margin-bottom:6px">Q3</div><b style="color:var(--accent)">now</b></div><div style="border:1px solid var(--border-2);background:var(--bg);border-radius:8px;padding:10px 8px;text-align:center;font-size:12px"><div class="label" style="margin-bottom:6px">Q4</div><span class="faint">—</span></div><div style="border:1px solid var(--border-2);background:var(--bg);border-radius:8px;padding:10px 8px;text-align:center;font-size:12px"><div class="label" style="margin-bottom:6px">Q5</div><span class="faint">—</span></div><div style="border:1px solid var(--border-2);background:var(--bg);border-radius:8px;padding:10px 8px;text-align:center;font-size:12px"><div class="label" style="margin-bottom:6px">Q6</div><span class="faint">—</span></div><div style="border:1px solid var(--border-2);background:var(--bg);border-radius:8px;padding:10px 8px;text-align:center;font-size:12px"><div class="label" style="margin-bottom:6px">Q7</div><span class="faint">—</span></div><div style="border:1px solid var(--border-2);background:var(--bg);border-radius:8px;padding:10px 8px;text-align:center;font-size:12px"><div class="label" style="margin-bottom:6px">Q8</div><span class="faint">—</span></div></div>
+            <div class="muted" style="font-size:12px;margin-top:12px">Behavioural 1–4 · technical 5–7 · closing 8. Scores are per rubric, not pass/fail; the model answer is shown only after you have tried.</div></div>
+        </div>
+        <div class="card" style="padding:18px;align-self:start">
+          <div class="label" style="margin-bottom:12px">Feedback on question 2 · "Describe a failure"</div>
+          <div class="score"><span>Structure</span><span class="bar"><i style="width:81%"></i></span><b>8.1</b></div>
+          <div class="score"><span>Specificity</span><span class="bar"><i style="width:64%"></i></span><b>6.4</b></div>
+          <div class="score"><span>Brevity</span><span class="bar"><i style="width:70%"></i></span><b>7.0</b></div>
+          <div class="score"><span>Ownership</span><span class="bar"><i style="width:88%"></i></span><b>8.8</b></div>
+          <div class="label" style="margin:16px 0 4px">What to tighten</div>
+          <div class="tip"><i></i>You named the failure but not the number — how many apps, how many days?</div>
+          <div class="tip"><i></i>"We" appears seven times; the interviewer is scoring you.</div>
+          <div class="tip"><i></i>The result came 40 seconds in. Lead with it next time.</div>
+          <div style="margin-top:14px;display:flex;gap:8px"><span class="btn sm">Show a model answer</span><span class="btn sm ghost">Save to STAR stories</span></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ───── 06 Screen states ───── -->
+<section class="board" id="b6">
+  <div class="tag"><i></i><b>Concept · Wave 0</b></div>
+  <div class="states">
+    <div><div class="label" style="margin-bottom:8px">Definition of done · §2.4</div><div class="h1" style="font-size:28px">Every screen ships five states.</div><div class="muted" style="margin-top:6px;max-width:70ch">Empty, loading, error, success and permission-denied are designed before the happy path is considered finished. Shown here for the Sessions list; the same five exist for every screen in the inventory.</div></div>
+    <div class="grid">
+      <div class="card state"><div class="sh"><b class="h2" style="font-size:13px">Empty</b><span class="chip">first run</span></div><div class="sb"><div><span class="empty" style="border:0;padding:0;background:none"><span class="ico">🎙</span></span><b>No sessions yet</b>Create a session, choose where the call happens, and Cue listens from the first word.<div style="margin-top:12px"><span class="btn sm primary">+ New session</span></div></div></div></div>
+      <div class="card state"><div class="sh"><b class="h2" style="font-size:13px">Loading</b><span class="chip">skeleton · 180 ms in</span></div><div class="sb" style="align-items:start;padding-top:18px"><div class="rows"><div><span class="sk c"></span><span class="sk" style="width:70%"></span><span class="sk"></span></div><div><span class="sk c"></span><span class="sk" style="width:55%"></span><span class="sk"></span></div><div><span class="sk c"></span><span class="sk" style="width:62%"></span><span class="sk"></span></div><div><span class="sk c"></span><span class="sk" style="width:48%"></span><span class="sk"></span></div></div></div></div>
+      <div class="card state"><div class="sh"><b class="h2" style="font-size:13px">Error</b><span class="chip dan"><i></i>recoverable</span></div><div class="sb"><div><b>Transcript service unreachable</b>Audio is still being captured locally. Retrying in 4 s — your call is not interrupted.<div style="margin-top:12px;display:flex;gap:8px;justify-content:center"><span class="btn sm">Retry now</span><span class="btn sm ghost">Details</span></div></div></div></div>
+      <div class="card state"><div class="sh"><b class="h2" style="font-size:13px">Permission denied</b><span class="chip warn"><i></i>macOS</span></div><div class="sb"><div><b>Cue can't hear the call yet</b>Allow <span class="mono">Microphone</span> and <span class="mono">Screen &amp; System Audio Recording</span> in System Settings, then come back — no restart needed.<div style="margin-top:12px"><span class="btn sm">Open System Settings</span></div></div></div></div>
+      <div class="card state"><div class="sh"><b class="h2" style="font-size:13px">Success</b><span class="chip pos"><i></i>quiet</span></div><div class="sb"><div><span class="toast"><span style="color:var(--positive)">✓</span> Session saved · transcript not kept (opt-in off)</span><div class="muted" style="margin-top:14px;font-size:12px">A toast, never a modal. Routine success should not interrupt.</div></div></div></div>
+      <div class="card state" style="background:var(--bg)"><div class="sh"><b class="h2" style="font-size:13px">Rules</b><span class="chip">§7 · §2.4</span></div><div class="sb" style="text-align:left;align-items:start"><div style="display:grid;gap:8px;color:var(--text-muted);font-size:12.5px"><div>· Skeletons match the final layout — no spinners for lists.</div><div>· Errors say what still works and what Cue is doing about it.</div><div>· Permission copy names the exact setting, in the OS's words.</div><div>· One primary action per state. Secondary is ghost.</div><div>· Enter 120–200 ms ease-out; exit faster; reduced motion → fade.</div></div></div></div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

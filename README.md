@@ -1,0 +1,68 @@
+# Observatory — design portfolio
+
+A single-page, motion-driven design portfolio for five products: **Hawkeye**, **HALO**, **Umbra**, **Pulse** — four internal Amazon Appstore & Fire TV tools — and **Cue**, an independent product in build (Stages A/B/C merged), shown from the running app on labelled fixture data.
+Static site, no build step, no framework. Works offline (fonts and libraries are vendored).
+
+## Open it
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File "c:\ASQS_Updates\portfolio\start-portfolio.ps1"
+```
+
+That serves `http://127.0.0.1:8787/index.html` and opens it. `-Stop` stops the server.
+Double-clicking `index.html` also works (file://), but a server is safer for fonts and the WebGL shader.
+
+Keyboard: `1`–`5` chapters · `J` / `K` next / previous section · `T` top · `?` shortcuts.
+
+The **Index** shelf (the five product cards) is a plain horizontal gallery: the page scrolls past it normally, and the cards move only when asked — the ‹ › paddles under the cards, a mouse drag, a swipe, Shift + wheel (or a sideways trackpad gesture), or ← → while a card has focus. A counter (`01–03 / 05`), a progress line and edge fades say where you are; the paddles disable at either end. It used to be a pinned section that turned vertical scrolling into sideways motion; that read as a broken page (Nov 27 2026), so it was removed.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `index.html` | Shell: hero, index shelf, principles, chapters container, process, colophon |
+| `data.js` | **All the content** — products, scenes, palettes, motion ledger, decisions. Edit this to change words |
+| `app.js` | Renders `data.js` into the DOM and runs the choreography (GSAP + ScrollTrigger + SplitText, Lenis) |
+| `aurora.js` | WebGL fbm aurora behind the glass; tints follow the current chapter; CSS fallback |
+| `css/base.css` | Fonts, tokens, reset, glass, chips, nav, boot, shortcuts |
+| `css/hero.css` | Hero, orbit, shelf cards, marquee |
+| `css/chapter.css` | Opener, liquid-glass window frame, design-system specimen, section tour, ledger, lightbox |
+| `css/demos.css` | Live CSS re-creations: radar, floater, KPI card, Pulse card |
+| `css/tail.css` | Process, colophon, reveals, responsive, reduced motion, print |
+| `assets/shots/<product>/` | Real product screenshots (progressive JPEG, Hawkeye and Cue 2400 px from a 2× capture, others at native size); `cue/` holds real captures of the merged Cue app running on labelled fixture data (the `FIXTURE DATA` tag is in every image) |
+| `concepts/cue.html` | The six Cue Modern concept boards (1600×1000 each). No longer shown in the portfolio, but kept: it is the normative stylesheet and layout spec for the Cue repo (Cue decision D25) |
+| `assets/fonts/` | Inter, JetBrains Mono, Outfit (variable), Space Grotesk — woff2 |
+| `assets/vendor/` | gsap 3.15, ScrollTrigger, SplitText, Flip, lenis 1.3 |
+
+## Adding a screen to a chapter
+
+In `data.js`, append to the product's `scenes` array:
+
+```js
+{ title: 'Settings — schedules', img: 'assets/shots/hawkeye/settings-schedules.jpg',
+  what: 'One sentence: what the screen does.',
+  design: ['Decision one.', 'Decision two.'], tall: false }
+```
+
+`tall: true` makes a full-page capture pan slowly inside the window; `frame: 'pill'` uses the floater frame.
+
+## Regenerating the screens
+
+- `scripts/capture-hawkeye-2x.js` — Playwright snippet (run through the Playwright MCP `browser_run_code_unsafe` with `filename`): opens a 1600×1000 context at **2× device scale**, walks every Hawkeye view with the sign-in banner hidden and writes PNGs to `assets/shots/hawkeye/raw2x/`. Hawkeye must be running on `127.0.0.1:8000`.
+- `scripts/reexport-shots.py` — `python scripts\reexport-shots.py`: converts the raw Hawkeye PNGs (→ 2400 px wide) and the HALO / Umbra / Pulse originals into progressive JPEGs at quality 90 with no chroma subsampling. Delete `raw2x/` afterwards.
+- Cue: run the merged app from `c:\ASQS_Updates\cue` on Stage A's ports with `CUE_FIXTURES=1` (run-book: `c:\ASQS_Updates\cue\.agents\tasks\cue-stages-abc\merge\findings.md` §7 — Finch project `cue-stage-a`, then `merge\start-system.ps1 -Worktree c:\ASQS_Updates\cue`), then `node c:\ASQS_Updates\cue\.agents\tasks\cue-stages-abc\portfolio\capture-cue-2x.mjs` (Playwright, 1600×1000 at 2×, the same six views as `apps/web/tests/e2e/parity.spec.ts`: `/dev/overlay`, `/dashboard/sessions`, the New session wizard on step 2, `/dashboard/documents`, `/dashboard/mock-interviews/<fixture id>` at Q3, `/dev/states/sessions`) and `python c:\ASQS_Updates\cue\.agents\tasks\cue-stages-abc\portfolio\export-cue-shots.py` (same JPEG recipe, writes over the six filenames and removes `raw2x/`).
+- Every framed screen opens full-size in a lightbox on click (← → to step through a product, Esc to close). A product or scene with `concept: true` in `data.js` gets a `Concept` chip in the window bar; nothing is flagged that way today.
+
+## Where the screenshots came from
+
+- Hawkeye: captured live from the running app on `127.0.0.1:8000` (sign-in banner hidden), Nov 24 2026.
+- HALO: `halo/.agents/screenshots/` (screenshot-mode captures, v0.2.0).
+- Umbra: `umbra/.agents/screenshots/` (Oct 4 2026).
+- Pulse: the source repo's `.playwright-mcp/` captures (Sep–Oct 2026), now in `assets/shots/pulse/`. (The product was called Kestrel while it was being built; the portfolio uses only the shipped name, Pulse.)
+- Cue: captured from the merged app (branch `S4-E18-T2`, Stages A/B/C merged) running locally on Nov 26 2026 with `CUE_FIXTURES=1` — every screen shows the mono `FIXTURE DATA` tag bottom-left; no live STT/LLM vendor was connected. The overlay view is the web build's `/dev/overlay` fixture page beside a stand-in call grid; the desktop overlay is Electron (D32) and renders the same pane. The accent "Ember" #f08a6a was proposed on the boards and is the locked palette (D37). The original concept boards are kept at `c:\ASQS_Updates\cue\.agents\tasks\cue-stages-abc\portfolio\concept-boards-backup\`.
+
+Screens contain real catalogue data, vendor names, device serials and colleague names. Check the audience before sharing outside the team. The written content (`data.js`, `index.html`) deliberately names no internal systems, teams or sites — only public product names (Amazon Appstore, Fire TV, Fire OS, ASIN) and the tools' own codenames; keep it that way when editing. `scripts/capture-hawkeye-2x.js` is build tooling, not part of the page: it carries the sign-in banner's CSS class and one real ASIN, so leave it out of any published copy.
+
+## Motion rules used
+
+ease-out `cubic-bezier(.23,1,.32,1)` for every entrance, `linear` for ambient loops (orbit, marquee, radar), nothing over 300 ms on a control; `prefers-reduced-motion` turns off the boot, Lenis, parallax, sweeps and the shader's motion (and makes the shelf paddles jump instead of glide) while keeping every state visible. Nothing pins or hijacks the scroll.

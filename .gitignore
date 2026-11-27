@@ -1,0 +1,5 @@
+node_modules/
+.shots/
+.server.pid
+
+scripts/capture-hawkeye-2x.js

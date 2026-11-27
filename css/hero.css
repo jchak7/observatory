@@ -1,0 +1,117 @@
+/* ───────────────────────── Hero ───────────────────────── */
+.hero { position: relative; min-height: 100svh; display: grid; align-items: center; padding-block: calc(var(--nav-h) + 48px) 120px; overflow: clip; }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+.hero__eyebrow { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+.hero__eyebrow .line { width: 36px; height: 1px; background: rgb(var(--ch-rgb) / .7); }
+.hero__title { font-size: clamp(44px, 5.9vw, 96px); font-weight: 600; letter-spacing: -.035em; line-height: .98; text-wrap: balance; }
+.hero__title .ln { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+.hero__title .ln > span { display: block; will-change: transform; }
+.hero__title em { font-style: normal; background: linear-gradient(90deg, rgb(var(--ch-rgb)), rgb(var(--ch2-rgb)) 70%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero__sub { margin-top: 28px; max-width: 58ch; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.hero__meta { display: flex; flex-wrap: wrap; gap: 24px 36px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--hair); }
+.hero__meta dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--faint-rgb)); margin-bottom: 6px; }
+.hero__meta dd { margin: 0; font-size: 15px; color: rgb(var(--muted-rgb)); }
+.hero__meta dd b { color: rgb(var(--ink-rgb)); font-weight: 600; }
+
+/* Orbit — four instruments around a core */
+.orbit { position: relative; aspect-ratio: 1; width: min(100%, 560px); margin-inline: auto; display: grid; place-items: center; }
+.orbit__ring { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgb(255 255 255 / .09); }
+.orbit__ring--2 { inset: 14%; border-color: rgb(255 255 255 / .07); }
+.orbit__ring--3 { inset: 30%; border-style: dashed; border-color: rgb(255 255 255 / .08); }
+.orbit__core { position: relative; width: 22%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 40%, rgb(var(--ch-rgb) / .35), rgb(var(--ch-rgb) / .05) 60%, transparent 70%); }
+.orbit__core::before { content: ''; position: absolute; inset: 28%; border-radius: 50%; background: rgb(var(--ink-rgb)); box-shadow: 0 0 40px rgb(var(--ch-rgb) / .9), 0 0 120px rgb(var(--ch-rgb) / .5); }
+.orbit__core::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgb(var(--ch-rgb) / .5); }
+.orbit__track { position: absolute; inset: 0; will-change: transform; }
+.orbit__sat { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px; display: grid; place-items: center; border-radius: 50%; color: rgb(var(--ink-rgb));
+  background: rgb(var(--bg2-rgb) / .7); border: 1px solid rgb(var(--acc-rgb) / .45); box-shadow: 0 0 0 6px rgb(var(--bg-rgb) / .7), 0 0 30px rgb(var(--acc-rgb) / .25), inset 0 1px 0 rgb(255 255 255 / .08);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: transform var(--d-base) var(--ease-out), border-color var(--d-base) var(--ease-out), box-shadow var(--d-base) var(--ease-out); }
+.orbit__sat svg { width: 34px; height: 34px; color: rgb(var(--acc-rgb)); }
+.orbit__label { position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%); white-space: nowrap; font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--muted-rgb)); opacity: 0; transition: opacity var(--d-base) var(--ease-out); }
+.orbit__sat .inner { will-change: transform; display: grid; place-items: center; }
+@media (hover: hover) and (pointer: fine) {
+  .orbit__sat:hover { border-color: rgb(var(--acc-rgb)); box-shadow: 0 0 0 6px rgb(var(--bg-rgb) / .7), 0 0 44px rgb(var(--acc-rgb) / .5); }
+  .orbit__sat:hover .orbit__label { opacity: 1; }
+}
+.orbit__sat:focus-visible .orbit__label { opacity: 1; }
+.orbit__caption { position: absolute; bottom: -52px; left: 50%; transform: translateX(-50%); font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--faint-rgb)); white-space: nowrap; }
+
+.scroll-cue { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--faint-rgb)); }
+.scroll-cue i { width: 1px; height: 44px; background: linear-gradient(rgb(var(--ch-rgb)), transparent); display: block; transform-origin: top; }
+
+/* ───────────────────────── Shelf (index of products) ───────────────────────── */
+.shelf { position: relative; padding-block: clamp(80px, 12vh, 160px) clamp(56px, 8vh, 112px); }
+.shelf__pin { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+/* The track is a plain horizontal gallery. The page keeps scrolling vertically as usual; the cards move only when
+   asked — paddles, drag, swipe, Shift + wheel, arrow keys. The first card lines up with the heading, the rest bleed
+   off the right edge on purpose, and the paddles + counter below say that there is more. (The earlier version pinned
+   the section and turned vertical scroll into sideways motion; it read as a broken page.) */
+.shelf__viewport { min-width: 0; position: relative; }
+.shelf__track {
+  --edge: max(var(--gutter), calc((100% - var(--max)) / 2));   /* % not vw: lines the first card up with .wrap even when a scrollbar eats width */
+  position: relative; display: flex; gap: 24px; overflow-x: auto; overflow-y: hidden;
+  padding: 12px var(--edge) 44px; scroll-padding-inline: var(--edge); scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; user-select: none; -webkit-user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade-l, 0px), #000 calc(100% - var(--fade-r, 0px)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--fade-l, 0px), #000 calc(100% - var(--fade-r, 0px)), transparent);
+}
+.shelf__track::-webkit-scrollbar { display: none; }
+@media (hover: hover) and (pointer: fine) { .shelf__track { cursor: grab; } }
+.shelf__track.is-dragging { cursor: grabbing; }
+.shelf__track.is-dragging, .shelf__track.is-settling { scroll-snap-type: none; }
+.shelf__track.is-dragging .card { pointer-events: none; }
+.card {
+  --acc-rgb: var(--lumen-rgb);
+  position: relative; width: clamp(320px, 34vw, 480px); flex: none; scroll-snap-align: start; padding: 18px 18px 22px; border-radius: var(--r-xl);
+  background: var(--glass); border: 1px solid var(--hair); box-shadow: inset 0 1px 0 rgb(255 255 255 / .06), 0 30px 80px -40px rgb(0 0 0 / .9);
+  transition: transform var(--d-base) var(--ease-out), border-color var(--d-base) var(--ease-out), box-shadow var(--d-base) var(--ease-out);
+}
+.card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity var(--d-base) var(--ease-out);
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgb(var(--acc-rgb) / .14), transparent 60%); }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { transform: translateY(-4px); border-color: rgb(var(--acc-rgb) / .4); }
+  .card:hover::after { opacity: 1; }
+}
+.card__shot { border-radius: var(--r-md); overflow: hidden; aspect-ratio: 16 / 10; position: relative; background: rgb(var(--bg2-rgb)); border: 1px solid var(--hair); }
+.card__shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transform: scale(1.01); transition: transform var(--d-ambient) var(--ease-out); -webkit-user-drag: none; }
+@media (hover: hover) and (pointer: fine) { .card:hover .card__shot img { transform: scale(1.04); } }
+.card__shot::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 60%, rgb(var(--bg2-rgb) / .7)); pointer-events: none; }
+.card__head { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+.card__glyph { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: rgb(var(--acc-rgb)); background: rgb(var(--acc-rgb) / .1); border: 1px solid rgb(var(--acc-rgb) / .3); }
+.card__glyph svg { width: 22px; height: 22px; }
+.card__name { font-size: 24px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+.card__name small { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--faint-rgb)); font-weight: 500; margin-top: 4px; }
+.card__kicker { margin-top: 12px; color: rgb(var(--muted-rgb)); font-size: 15px; line-height: 1.5; }
+.card__chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.card__go { position: absolute; top: 28px; right: 28px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgb(var(--bg-rgb) / .6); border: 1px solid var(--hair-2); color: rgb(var(--ink-rgb)); backdrop-filter: blur(8px); }
+.shelf__foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: -32px; }   /* 28 gap − 32 + 44 track padding = 40px under the cards, same as above them */
+.shelf__hint { display: flex; align-items: center; gap: 14px; min-width: 0; font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--faint-rgb)); }
+.shelf__bar { flex: none; width: 120px; height: 2px; border-radius: 1px; background: var(--hair-2); position: relative; overflow: hidden; display: block; }
+.shelf__bar b { position: absolute; top: 0; bottom: 0; left: 0; width: 40%; border-radius: inherit; background: rgb(var(--ch-rgb)); box-shadow: 0 0 8px rgb(var(--ch-rgb) / .7); will-change: transform; }
+.shelf__count { flex: none; color: rgb(var(--ink-rgb)); font-weight: 500; }
+.shelf__count b { color: rgb(var(--ch-rgb)); font-weight: 500; }
+.shelf__tip { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shelf__paddles { display: flex; gap: 10px; flex: none; }
+.paddle { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: rgb(var(--ink-rgb)); background: rgb(255 255 255 / .08); border: 1px solid var(--hair-2); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  transition: background-color var(--d-fast) var(--ease-out), border-color var(--d-fast) var(--ease-out), transform var(--d-fast) var(--ease-out), opacity var(--d-base) var(--ease-out); }
+.paddle svg { width: 18px; height: 18px; }
+@media (hover: hover) and (pointer: fine) { .paddle:not(:disabled):hover { background: rgb(255 255 255 / .14); border-color: rgb(255 255 255 / .3); } }
+.paddle:not(:disabled):active { transform: scale(.94); }
+.paddle:disabled { opacity: .28; cursor: default; }
+
+/* ───────────────────────── Principles marquee ───────────────────────── */
+.principles { padding-block: 24px; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.marquee { display: flex; width: max-content; gap: 0; will-change: transform; }
+.marquee__group { display: flex; gap: 0; }
+.marquee span { display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; font-size: clamp(16px, 1.4vw, 20px); font-weight: 500; letter-spacing: -.01em; color: rgb(var(--muted-rgb)); white-space: nowrap; }
+.marquee span::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: rgb(var(--ch-rgb)); opacity: .8; }
+
+/* ───────────────────────── Numbers strip ───────────────────────── */
+.numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+.num { padding: 22px 24px; border-radius: var(--r-lg); background: var(--glass); border: 1px solid var(--hair); }
+.num b { display: block; font-size: clamp(34px, 3.6vw, 52px); font-weight: 600; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.num span { display: block; margin-top: 10px; font-size: 14px; color: rgb(var(--muted-rgb)); }
+
+@media (max-height: 760px) { .scroll-cue { display: none; } .hero { padding-bottom: 64px; } }
+
