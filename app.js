@@ -19,9 +19,16 @@
     umbra: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2.4A10 10 0 1 0 13.5 21.6 7.6 7.6 0 1 1 13.5 2.4z"/></svg>',
     pulse: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M6.5 10.8h2.6l1.5-3.3 2.2 6 1.5-2.7h3.2"/><path d="M9 20.5h6"/></svg>',
     cue: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V16A2.5 2.5 0 0 1 4 13.5z"/><path d="M8.5 11.5v-1M12 12.8v-3.6M15.5 11.5v-1"/></svg>',
+    patchbay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="7" cy="8" r="2.6"/><circle cx="17" cy="16" r="2.6"/><path d="M7 10.6c0 5.2 10 .2 10 2.8"/></svg>',
+    glassbox: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><rect x="9" y="9" width="6" height="6" rx="1.2" fill="currentColor" stroke="none"/></svg>',
     mark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9.5" opacity=".55"/><circle cx="12" cy="12" r="5.5" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3" opacity=".7"/></svg>'
   };
-  const AR = { hawkeye: '16 / 10', halo: '1600 / 1020', umbra: '16 / 10', pulse: '16 / 10', cue: '16 / 10' };
+  const AR = { hawkeye: '16 / 10', halo: '1600 / 1020', umbra: '16 / 10', pulse: '16 / 10', cue: '16 / 10', patchbay: '16 / 10', glassbox: '16 / 10' };
+  // Classification shown on every card and chapter: four products are internal tools built for Amazon Appstore & Fire TV
+  // quality; the rest are independent, built outside Amazon on his own time.
+  const KIND = (p) => p.kind === 'independent'
+    ? { short: 'Independent', long: 'Independent product · built outside Amazon', cls: 'chip--ind' }
+    : { short: 'Amazon internal', long: 'Internal tool · Amazon Appstore & Fire TV', cls: 'chip--int' };
 
   const luminance = (hex) => { const n = parseInt(hex.slice(1), 16); const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255; return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255; };
 
@@ -50,7 +57,7 @@
         ${D.products.map((p, i) => { const a = -90 + i * (360 / D.products.length); const x = 50 + r * Math.cos(a * Math.PI / 180); const y = 50 + r * Math.sin(a * Math.PI / 180);
           return `<a class="orbit__sat" href="#${p.id}" data-go="#${p.id}" style="left:${x}%;top:${y}%;--acc-rgb:${p.accent}" aria-label="Open ${esc(p.name)}"><span class="inner">${GLYPH[p.glyph]}</span><span class="orbit__label">${esc(p.name)}</span></a>`; }).join('')}
       </div>
-      <div class="orbit__caption">${['one', 'two', 'three', 'four', 'five', 'six'][D.products.length - 1]} instruments · one observatory</div>`;
+      <div class="orbit__caption">${['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][D.products.length - 1] || D.products.length} instruments · one observatory</div>`;
   }
 
   /* ───────── render: shelf ───────── */
@@ -61,7 +68,7 @@
         <span class="card__go" aria-hidden="true">↓</span>
         <div class="card__head"><span class="card__glyph">${GLYPH[p.glyph]}</span><div class="card__name">${esc(p.name)}<small>${esc(p.index)} · ${esc(p.period)}</small></div></div>
         <p class="card__kicker">${esc(p.kicker)}</p>
-        <div class="card__chips"><span class="chip">${esc(p.platform)}</span><span class="chip">${p.scenes.length} ${p.concept ? 'concept boards' : 'screens'}</span>${p.concept ? '<span class="chip chip--warn"><i class="dot"></i>In build</span>' : ''}</div>
+        <div class="card__chips"><span class="chip ${KIND(p).cls}"><i class="dot"></i>${KIND(p).short}</span><span class="chip">${esc(p.platform)}</span><span class="chip">${p.scenes.length} ${p.concept ? 'concept boards' : 'screens'}</span>${p.concept ? '<span class="chip chip--warn"><i class="dot"></i>In build</span>' : ''}</div>
       </a>`).join('');
   }
 
@@ -103,6 +110,23 @@
           <div class="ovd__q"><em>Priya R.</em>Tell me about a time you had to push back on a product decision?</div>
           <div class="ovd__a"><span class="ovd__text" data-text="At Amazon I was asked to approve a listing audit that marked an app clean on a single screenshot check. I pushed back because the policy required two independent signals, showed three prior cases, and offered to own the fix."></span><i class="ovd__caret"></i></div>
           <div class="ovd__src"><span>résumé · §2</span><span>JD · ownership</span><span>STAR notes</span></div></div></div>`;
+      case 'patch': return `<div class="demo demo--patch" data-demo="patch"><span class="demo__label">Two nodes · one wire</span><div class="demo__grid"></div>
+        <div class="patch">
+          <div class="pnode pnode--text" style="--pn: 52 211 153"><div class="pnode__hd"><i>≡</i><b>Text</b><small>2 variables</small></div><div class="pnode__body"><span class="pnode__eyebrow">text</span><code>Summarise {{document}}<br>for {{audience}}.<br>Three sentences.</code></div>
+            <span class="pport pport--in" style="top:46px"><em>document</em></span><span class="pport pport--in" style="top:68px"><em>audience</em></span><span class="pport pport--out" style="top:46px"></span></div>
+          <svg class="pwire" viewBox="0 0 48 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 C 22 14, 26 40, 48 40"/></svg>
+          <div class="pnode pnode--llm" style="--pn: 167 139 250"><div class="pnode__hd"><i>✦</i><b>LLM</b></div><div class="pnode__body"><span class="pnode__eyebrow">model</span><span class="pnode__field">gpt-4o <i>▾</i></span><span class="pnode__eyebrow">temperature</span><span class="pnode__field">0.7</span></div>
+            <span class="pport pport--in" style="top:46px"><em>system</em></span><span class="pport pport--in" style="top:72px"><em>prompt</em></span><span class="pport pport--out" style="top:58px"></span></div>
+        </div>
+        <div class="patch__bar"><span>7 nodes · 5 connections</span><b>Submit</b></div></div>`;
+      case 'feed': return `<div class="demo demo--feed" data-demo="feed"><span class="demo__label">Activity feed · the human gate</span><div class="demo__grid"></div>
+        <div class="feed">
+          <div class="feed__status"><span class="feed__pill is-wait"><i></i><span class="feed__pilltext">waiting for you</span></span><span class="feed__tokens">step 2 / 40</span></div>
+          <div class="feed__step"><span class="feed__n">01</span><div><code class="feed__act">navigate → /sandbox <b>✓</b></code><p>The goal names the client billing portal and says the credentials are on the sign-in page. I’ll open it and read before touching anything.</p></div></div>
+          <div class="feed__gate"><span class="feed__wants"><i></i>The agent wants to:</span><code class="feed__act">type "demo" into [1]</code><p>Types “demo” into field [1].</p>
+            <div class="feed__btns"><button type="button" class="feed__approve">Approve</button><button type="button" class="feed__reject">Reject…</button><span class="feed__keys">↵ approve · esc reject</span></div></div>
+          <div class="feed__done"><span class="feed__n">02</span><div><code class="feed__act">type "demo" into [1] <b>✓</b></code><p><b class="feed__you">You</b> approved this step.</p></div></div>
+        </div></div>`;
     }
     return '';
   }
@@ -132,7 +156,7 @@
           <header class="opener">
             <div class="opener__top rv">
               <div class="opener__index"><span class="n">${esc(p.index)} / ${pad(D.products.length)}</span><i class="line"></i><span class="eyebrow eyebrow--muted">${esc(p.period)}</span></div>
-              <div class="facts"><span class="chip ${p.concept ? 'chip--warn' : 'chip--ok'}"><i class="dot"></i>${esc(p.status)}</span><span class="chip">${esc(p.platform)}</span></div>
+              <div class="facts"><span class="chip ${KIND(p).cls}"><i class="dot"></i>${KIND(p).long}</span><span class="chip ${p.concept ? 'chip--warn' : 'chip--ok'}"><i class="dot"></i>${esc(p.status)}</span><span class="chip">${esc(p.platform)}</span></div>
             </div>
             <div class="opener__titlewrap"><h2 class="opener__title" data-split>${esc(p.name)}</h2>${p.alias ? `<span class="opener__alias">${esc(p.alias)}</span>` : ''}</div>
             <p class="opener__kicker rv"><b>${esc(p.name)}</b> — ${esc(p.kicker)}.</p>
@@ -379,6 +403,19 @@
       dot.classList.toggle('is-amber', b.dataset.state !== 'ok');
       dot.style.background = b.dataset.state === 'dry' ? 'rgb(var(--amber-rgb))' : '';
     }));
+  });
+  // Glassbox feed: Approve releases the gate (the pending step becomes a done step, the pill turns to "working"),
+  // Reject shows the rejection; either way the gate comes back a few seconds later so the demo can be tried again.
+  $$('.demo--feed').forEach((el) => {
+    const pill = $('.feed__pill', el), pillText = $('.feed__pilltext', el), done = $('.feed__done p', el); let timer = 0;
+    const reset = () => { el.classList.remove('is-approved', 'is-rejected'); pill.className = 'feed__pill is-wait'; pillText.textContent = 'waiting for you'; };
+    const settle = (cls, pillCls, label, line) => {
+      clearTimeout(timer); el.classList.remove('is-approved', 'is-rejected'); el.classList.add(cls);
+      pill.className = 'feed__pill ' + pillCls; pillText.textContent = label; done.innerHTML = line;
+      timer = setTimeout(reset, 4200);
+    };
+    $('.feed__approve', el)?.addEventListener('click', () => settle('is-approved', 'is-run', 'working', '<b class="feed__you">You</b> approved this step.'));
+    $('.feed__reject', el)?.addEventListener('click', () => settle('is-rejected', 'is-run', 'working', '<b class="feed__you">You</b> said: “use the direct URL instead of the pager.” The agent adapts.'));
   });
 
   /* ───────── spotlight on glass cards ───────── */

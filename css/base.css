@@ -117,6 +117,9 @@ ul { padding: 0; list-style: none; }
 .chip--ch { color: rgb(var(--ch-rgb)); border-color: rgb(var(--ch-rgb) / .35); background: rgb(var(--ch-rgb) / .08); }
 .chip--ok { color: rgb(var(--emerald-rgb)); border-color: rgb(var(--emerald-rgb) / .35); background: rgb(var(--emerald-rgb) / .08); }
 .chip--warn { color: rgb(var(--amber-rgb)); border-color: rgb(var(--amber-rgb) / .35); background: rgb(var(--amber-rgb) / .08); }
+/* classification: internal (Amazon) tools vs independent products — one neutral, one accented, never a semantic colour */
+.chip--int { color: rgb(var(--ink-rgb)); border-color: var(--hair-2); background: rgb(255 255 255 / .07); }
+.chip--ind { color: rgb(var(--lumen-rgb)); border-color: rgb(var(--lumen-rgb) / .4); background: rgb(var(--lumen-rgb) / .1); }
 .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
 .btn {

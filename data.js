@@ -756,6 +756,7 @@ window.PORTFOLIO = {
       id: 'cue',
       index: '05',
       name: 'Cue',
+      kind: 'independent',
       kicker: 'Real-time AI call assistant — a capture-excluded overlay and a web dashboard',
       period: 'Sep 2026 →',
       platform: 'Desktop overlay · macOS + Windows · web',
@@ -880,12 +881,260 @@ window.PORTFOLIO = {
         { was: 'Happy-path screens', now: 'Empty, loading, error, success and permission-denied as a Definition-of-Done item', why: 'Twenty engineers and their agents will otherwise each invent their own.' },
         { was: 'Each screen styling itself', now: 'One implementation in packages/ui, Storybook-documented, consumed by every screen', why: '“No screen defines its own styles” is the anti-divergence rule for a 20–30-person build.' }
       ]
+    },
+
+    /* ───────────────────────── PATCHBAY ───────────────────────── */
+    {
+      id: 'patchbay',
+      index: '06',
+      name: 'Patchbay',
+      kind: 'independent',
+      kicker: 'Visual pipeline builder — typed nodes on a canvas, wired port to port',
+      period: 'Aug 2026',
+      platform: 'Web app · React + FastAPI',
+      status: 'Open source · MIT · github.com/jchak7/patchbay',
+      accent: '168 85 247',
+      accent2: '99 102 241',
+      glyph: 'patchbay',
+      meaning:
+        'A patchbay is the panel of ports in a studio rack that you route signal through: plug a cable from one jack to another and the sound takes that path. Patchbay does the same with data. Nodes are the gear, ports are the jacks, and an LLM workflow is whatever you wire together.',
+      plain:
+        'Drag a node from the palette onto a dark canvas — input, LLM, text, filter, math, API request, delay, output or a note — fill in its fields, and drag between ports to connect them. A text node grows with what you type, and every {{variable}} you write becomes an input port on the node. Submit sends the graph to a Python backend that counts nodes and connections and checks that the pipeline is a DAG, so a loop that could never run is caught before it does.',
+      brief:
+        'The drag-and-drop was never the hard part. A real tool like this has dozens of node types, and if every one is a hand-written component it collapses under its own weight. The brief was the layer underneath: describe a node as data — about eight lines — and have it become a working node in the palette, on the canvas and in the styling at once.',
+      facts: ['9 node types', 'One object per node', 'Ports from {{variables}}', 'DAG check · Kahn', 'No UI kit', 'MIT'],
+      system: {
+        name: 'Dark rack',
+        display: 'Inter',
+        displayFont: "Inter, system-ui, sans-serif",
+        ui: 'Inter',
+        mono: 'JetBrains Mono',
+        colors: [
+          { name: 'Void', hex: '#070b14' },
+          { name: 'Canvas', hex: '#0b1220' },
+          { name: 'Surface', hex: '#131b2c' },
+          { name: 'Ink', hex: '#e8edf7' },
+          { name: 'Primary', hex: '#6366f1' },
+          { name: 'Violet', hex: '#a855f7' },
+          { name: 'I/O nodes', hex: '#38bdf8' },
+          { name: 'Model nodes', hex: '#a78bfa' },
+          { name: 'Data · OK', hex: '#34d399', role: 'emerald' },
+          { name: 'Logic · Warn', hex: '#fbbf24', role: 'amber' },
+          { name: 'Error', hex: '#f87171', role: 'ruby' }
+        ],
+        notes: [
+          'Dark-first because it is a canvas tool: on a dark field the node accents and the edges become the brightest things on screen, which is where attention should go. Contrast was checked against the surface — body text 13.9:1, secondary text 5.6:1, every accent above 3:1.',
+          'Accents group nodes by role, not by type — sky for I/O, violet for models, amber for logic, emerald for data, slate for utilities — so a canvas reads at a glance before a single label is read. The minimap reuses the same hues.',
+          'Every value is a token in one stylesheet and each card reads its accent from a variable the registry sets per node type; a restyle is a change in one file. No Tailwind, no component kit, icons on one 24-unit grid inheriting currentColor.'
+        ],
+        demo: 'patch'
+      },
+      heroShot: 'assets/shots/patchbay/pipeline.jpg',
+      scenes: [
+        {
+          title: 'Nothing patched in yet',
+          img: 'assets/shots/patchbay/empty.jpg',
+          what: 'The canvas before the first node: a palette grouped Core / Logic / Data / Utility, and an empty state that draws the thing you are about to do.',
+          design: [
+            'The empty state is a drawing of two ghost nodes and a wire with one sentence — drag a node from the left, then wire the ports together. It teaches the only two gestures the tool has.',
+            'The palette is the registry rendered: a node type added as one object appears here, on the canvas and in the minimap colours at once.',
+            'Hints sit at the foot of the palette in muted type — scroll to zoom, drag between ports, double-click a connection to remove it — never in a modal.'
+          ]
+        },
+        {
+          title: 'A pipeline',
+          img: 'assets/shots/patchbay/pipeline.jpg',
+          what: 'Input → Text → LLM → Filter, with the filter’s pass and fail ports going to different places, and a note floating free.',
+          design: [
+            'Edges are animated dashed smoothsteps with an arrowhead: a running edge reads as signal, which is the whole metaphor.',
+            'Every port is labelled at the card edge — document, audience, system, prompt, pass, fail — and tinted with its node’s accent, so you can tell what a wire carries without opening anything.',
+            'The action bar is one floating pill: a live count (7 nodes · 5 connections), Clear and Submit. No toolbar across the top.'
+          ]
+        },
+        {
+          title: 'Text node — ports from variables',
+          img: 'assets/shots/patchbay/text-node-zoom.jpg',
+          what: 'Write {{document}} and {{audience}} in the template and two input ports appear on the node, labelled with the names.',
+          design: [
+            'The node sizes itself — width from the longest line, height from the content — and shrinks back when you delete, so long prompts stop wrapping into a narrow column.',
+            'Variables are validated as real identifiers: a leading digit, a hyphen or a reserved word is ignored, and the same name twice yields one port, not two.',
+            'The subtitle counts them (2 variables) and a footer sentence states the rule where it applies: wrap a name in double braces to expose it as an input handle.'
+          ]
+        },
+        {
+          title: 'Remove on hover',
+          img: 'assets/shots/patchbay/node-hover.jpg',
+          what: 'Hovering a node reveals its remove control; removing the node also removes every connection attached to it.',
+          design: [
+            'A node editor where the only way to undo a drag is to wipe the board is not a node editor. The control appears on hover only, so the card stays quiet the rest of the time.',
+            'Connections go by double-click; Backspace and Delete work on a selection — three ways to remove, none of them a confirm dialog, and the graph is never left holding an edge to something that is gone.'
+          ]
+        },
+        {
+          title: 'Pipeline looks valid',
+          img: 'assets/shots/patchbay/valid.jpg',
+          what: 'Submit sends the graph to the FastAPI backend; the verdict comes back as a dismissible panel over a blurred canvas.',
+          design: [
+            'The outcome is stated in words first — “Pipeline looks valid … the graph is a DAG, so it can run start to finish” — with the raw counts (nodes, edges, is a DAG) beneath in a small stat grid.',
+            'Tone is carried by one icon tile and a top rule in the semantic colour: emerald for valid, amber for a cycle, ruby when the backend cannot be reached.',
+            'Rendered through a portal: the action bar uses a backdrop filter, which would otherwise trap a fixed dialog inside the pill.'
+          ]
+        },
+        {
+          title: 'This pipeline has a cycle',
+          img: 'assets/shots/patchbay/cycle.jpg',
+          what: 'The same panel when a wire loops back — here the Delay output fed into the LLM.',
+          design: [
+            'Kahn’s algorithm on the backend, iterative so a deep pipeline cannot exhaust the recursion limit, and tolerant of what a browser actually sends: empty graphs, self-loops, duplicate edges, edges to nodes that no longer exist.',
+            'The panel says what to do, not only what is wrong: the connections loop back on themselves, so the pipeline cannot run until the cycle is removed.'
+          ]
+        }
+      ],
+      motion: [
+        { name: 'Edge flow', spec: 'Dashed smoothstep edges animate along their length — signal is seen moving, never static' },
+        { name: 'Drop', spec: 'A dropped card lands where the cursor was, snapped to a 20 px grid; no bounce' },
+        { name: 'Hover reveal', spec: 'The remove control fades in on hover only; the card border lifts to its accent' },
+        { name: 'Text node growth', spec: 'Width and height follow the content in both directions; new ports slide into place' },
+        { name: 'Result panel', spec: 'Over a blurred backdrop; Close or click outside to dismiss' },
+        { name: 'Curves', spec: 'Two durations only — 130 ms and 200 ms on one ease-out curve; reduced motion collapses both to instant' }
+      ],
+      rejected: [
+        { was: 'A hand-written React component per node type', now: 'One declarative object per node — fields, ports, accent — turned into a component by a factory', why: 'Dozens of node types collapse under their own weight; eight lines that appear in the palette, the canvas and the styling at once do not.' },
+        { was: 'A browser alert for the submit result', now: 'A dismissible panel that states the outcome in words with the counts beneath', why: 'A native alert reads as an error to most people, even when the news is good.' },
+        { was: 'Wiping the board to undo one drag', now: 'Remove on hover per node, double-click per connection, Backspace and Delete on a selection', why: 'Removing a node also removes its edges, so the graph never points at something that is gone.' },
+        { was: 'Light-theme node accents', now: 'Accents re-tuned for the dark canvas, each clearing 3:1 against the node surface', why: 'The light-theme hues failed contrast on dark; the role grouping stayed, the values changed.' },
+        { was: 'A fixed-width text node', now: 'Width from the longest line, height from the content, shrinking back on delete', why: 'Long prompts were wrapping into a narrow column.' },
+        { was: 'A UI kit', now: 'One hand-written stylesheet of tokens', why: 'Recolouring the whole app is one file, and nothing is fighting a framework.' }
+      ]
+    },
+
+    /* ───────────────────────── GLASSBOX ───────────────────────── */
+    {
+      id: 'glassbox',
+      index: '07',
+      name: 'Glassbox',
+      kind: 'independent',
+      kicker: 'A browser agent you can see through — every thought, click and page streamed live, with a human brake',
+      period: 'Aug 2026',
+      platform: 'Web app · React + FastAPI + Playwright',
+      status: 'Open source · MIT · github.com/jchak7/glassbox',
+      accent: '75 240 168',
+      accent2: '255 196 107',
+      glyph: 'glassbox',
+      meaning:
+        'A glass box is the opposite of a black box: you can watch the mechanism work. Most agent demos hide the loop behind a spinner. Glassbox puts the loop on screen — the reasoning before each action, the action itself, and a live picture of the browser it is driving — so trust is something you can check, not something you are asked for.',
+      plain:
+        'Type a goal in plain English. Glassbox opens a real Chromium browser, asks a model for one action at a time, performs it, and streams the reasoning, the action and a fresh screenshot back to you. You can let it run, make it ask before every step, type a correction mid-run or stop it. It ends with a table you can download as CSV, or an honest account of why it could not finish. The screens here were captured from the app running locally with the test suite’s scripted planner replaying its verified invoice run — real server, real browser, real sandbox portal, no model connected.',
+      brief:
+        '“A browser agent is only as useful as your ability to trust it.” Built in a week as a take-home challenge: the transparency and control layer came first and the agent was fitted to it. Four rules — narrate before acting, show what it sees, layer the controls (autopilot, approve each step, steer, reject with a reason), and never fail silently.',
+      facts: ['One action per turn', 'Live browser view', 'Approve · steer · reject · stop', 'Result as CSV', '118 automated assertions', 'MIT'],
+      system: {
+        name: 'Control room',
+        display: 'Instrument Sans',
+        displayFont: "'Instrument Sans', Inter, system-ui, sans-serif",
+        ui: 'Instrument Sans',
+        mono: 'JetBrains Mono',
+        colors: [
+          { name: 'Void', hex: '#05070a' },
+          { name: 'Ink', hex: '#dce4ee' },
+          { name: 'Muted', hex: '#8e9aad' },
+          { name: 'Mint', hex: '#4bf0a8', role: 'emerald' },
+          { name: 'Mint 2', hex: '#63f5b8' },
+          { name: 'Mint ink', hex: '#04120c' },
+          { name: 'Blue', hex: '#a9cbff' },
+          { name: 'Waiting', hex: '#ffc46b', role: 'amber' },
+          { name: 'Error', hex: '#ff6b70', role: 'ruby' }
+        ],
+        notes: [
+          'Glass in the shell, high contrast in the core: the top bar and the controls sit on blurred glass, but reasoning text and result tables never sit on blur. The things you must read get solid ground.',
+          'One accent — mint — for the agent’s own actions and its successes; amber is reserved for “waiting for you”; red for errors, marked recovering or fatal. The status pill in the header speaks only those states: ready, working, waiting for you, done.',
+          'Two type roles: Instrument Sans for everything addressed to a person, JetBrains Mono for everything the machine says literally — URLs, actions like click [12], step counts, token counts.'
+        ],
+        demo: 'feed'
+      },
+      heroShot: 'assets/shots/glassbox/result.jpg',
+      scenes: [
+        {
+          title: 'Ready',
+          img: 'assets/shots/glassbox/home.jpg',
+          what: 'The empty control room: goal box, mode switch, four one-click presets, the agent’s browser pane and an activity feed that explains itself.',
+          design: [
+            'The empty feed is a three-line promise: it narrates in plain English before every action; you can pause, stop or correct it mid-run; failures show up here too — never a silent spinner.',
+            'Mode is a two-position switch beside the Run button — Autopilot or Approve each step — not a setting in a menu, because which one you are in changes what Run will do.',
+            'Presets are plain buttons that fill the box with the real goal text; the box stays editable, so a preset is a starting point, not a demo rail.'
+          ]
+        },
+        {
+          title: 'Approve each step',
+          img: 'assets/shots/glassbox/approval-with-steer.jpg',
+          what: 'The agent proposes “type demo into [1]” and waits. The header says waiting for you; the progress rail says paused for review.',
+          design: [
+            'The pending action is shown twice — as the exact command in mono and as a sentence (types “demo” into field [1]) — the machine form and the human form of the same step.',
+            'Approve is the only filled button. Reject… opens a reason box, because a rejection with an alternative goes straight into the model’s context. Enter approves, Esc rejects.',
+            'Your own messages appear in the feed as YOU bubbles — the steer you typed, each approval — so the transcript shows who decided what.'
+          ]
+        },
+        {
+          title: 'Autopilot, live',
+          img: 'assets/shots/glassbox/autopilot-live.jpg',
+          what: 'Mode flipped mid-run; the agent pages through the portal while the left pane shows the page it is on.',
+          design: [
+            'The browser pane is the agent’s actual screenshot after every action, with the URL and the step number above it — you see exactly what it sees.',
+            'Each step is a numbered ring, the action chip with its check mark, and one to three sentences of reasoning written for a non-technical reader; an action in flight says acting… instead of a spinner.',
+            'System lines (Mode set to auto, Launching browser…) are set small and mono between the cards, so system events never read as agent thoughts.'
+          ]
+        },
+        {
+          title: 'Goal completed',
+          img: 'assets/shots/glassbox/result.jpg',
+          what: 'Seven steps, 38.9 seconds: a summary sentence, the normalised table, the CSV name and the row count.',
+          design: [
+            'The result is an artefact, not a chat message: a real table in mono with the agent’s own columns, a file name and a count — 14 rows.',
+            'The header pill turns to done and the rail to complete; the browser pane keeps the last page with “browser closed” beside it rather than going blank.',
+            'Negative amounts are red; nothing else in the table is coloured.'
+          ]
+        },
+        {
+          title: 'What the agent flagged',
+          img: 'assets/shots/glassbox/result-notes.jpg',
+          what: 'Below the table, the anomalies in the agent’s words: a duplicate invoice number, a credit note kept as a negative row, four date formats, three currencies, inconsistent casing.',
+          design: [
+            'Notes are a list with a count badge and small arrow bullets in the accent — findings, not a paragraph.',
+            'Download CSV is filled, New run is ghost: one primary action per state.'
+          ]
+        },
+        {
+          title: 'The sandbox portal',
+          img: 'assets/shots/glassbox/sandbox-invoices.jpg',
+          what: 'The deliberately messy billing portal that ships inside the app — the deterministic demo target the agent was reading.',
+          design: [
+            'Georgia on cream paper under a green masthead: styled as a dull client portal on purpose, so the control room and the thing it reads never look like the same product.',
+            'The mess is modelled on real client data — US, ISO, German and long-form dates; dollar, euro and rupee amounts; PAID, pending, overdue; a duplicate number and a credit note — and every one is a trap the result has to name.'
+          ]
+        }
+      ],
+      more: ['First approval gate', 'Goal set, ready to run', 'Sandbox sign-in', 'Stop · Pause', 'Reject with a reason', 'Error cards (recovering / fatal)'],
+      motion: [
+        { name: 'Feed append', spec: 'New steps append at the bottom without moving what you are reading; the pane scrolls only if you were already at the end' },
+        { name: 'Status pill', spec: 'ready → working → waiting for you → done; the dot changes colour, the pill never moves' },
+        { name: 'Progress rail', spec: 'A hairline fills step by step against the 40-step cap, with the elapsed time or the pause reason at its end' },
+        { name: 'Browser pane', spec: 'A new screenshot replaces the old one in place after every action — no slide, no fade, so a page change is the signal' },
+        { name: 'Acting…', spec: 'The step in flight shows the word, not a spinner; a hang is the one thing the agent must never hide' }
+      ],
+      rejected: [
+        { was: 'A spinner while the agent works', now: 'A feed that narrates before each action, with a live screenshot beside it', why: 'Most agent demos are a taxi with blacked-out windows; this one is the learner-driver car with a clear windscreen and a second brake.' },
+        { was: 'Screenshots for the model', now: 'A distilled, numbered inventory of the page for the model; pixels for the human', why: 'The model reads text better and cheaper than pictures; the human trusts pictures. Same page, two views, each for its reader.' },
+        { was: 'Several actions per turn', now: 'Exactly one action, then a pause — enforced at the API level, not requested in the prompt', why: 'If the agent did five things at once, Stop and Approve would be decoration.' },
+        { was: 'A bare Reject button', now: 'Reject with a reason, delivered to the model as content it must address', why: 'A bare rejection makes it guess; a reason makes it adapt.' },
+        { was: 'A result in a chat bubble', now: 'A real table with a CSV download and the anomalies listed beneath', why: 'The user is doing accounting, not chatting.' },
+        { was: '“Undetectable” or hidden operation', now: 'A declared user agent, hard timeouts on everything, and failures reported in the feed as they happen', why: 'A hang is a silent failure wearing a spinner — the one outcome this agent must never produce.' }
+      ]
     }
   ],
 
   process: [
     { n: '01', title: 'Read everything first', body: 'The SOP corpus, the old tool, the spreadsheet, the colleague’s script. Rules come from the source, never from general knowledge.' },
-    { n: '02', title: 'Name it', body: 'A codename with a meaning — Hawkeye, HALO, Umbra, Pulse — so the product has a character before it has a screen.' },
+    { n: '02', title: 'Name it', body: 'A codename with a meaning — Hawkeye, HALO, Umbra, Pulse, Cue, Patchbay, Glassbox — so the product has a character before it has a screen.' },
     { n: '03', title: 'Design the surfaces', body: 'Tokens first, then shapes, spacing, type and motion. A colour pass is not a design pass.' },
     { n: '04', title: 'Build with agents in the loop', body: 'Design documents, plans and implementation run through AI coding agents; I direct, review and correct.' },
     { n: '05', title: 'Judge from screenshots', body: 'Idle state, a run in flight, the finished verdict, the dense surfaces — in a real browser, before anything is called done.' },

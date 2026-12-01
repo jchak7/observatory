@@ -21,7 +21,7 @@ for n in sorted(os.listdir(src)):
 # Umbra + Pulse: originals, quality 90, no chroma subsampling
 for prod, src, names in [
   ("umbra", r"c:\ASQS_Updates\umbra\.agents\screenshots", ["overview.png","overview-ftv.png","overview-filtered.png","overview-collapsed-nav.png","explorer.png","app-drawer.png","app-drawer-prior-year.png","command-palette.png","snapshots.png","feeds.png","feeds-upload.png","dev-background-only.png"]),
-  ("pulse", r"c:\ASQS_Updates\pulse\.playwright-mcp", ["admin-users-1024.png","admin-weeks-1024.png","admin-weeks-1440.png","dashboard-trends.jpeg","e2e-admin-my-audits.jpeg","tester-drawer-2.jpeg","tester-drawer.jpeg","testers-tab-2.jpeg","testers-tab.jpeg"])]:
+  ("pulse", r"c:\ASQS_Updates\kestrel\.playwright-mcp", [   # source repo folder still carries the build-time codename"admin-users-1024.png","admin-weeks-1024.png","admin-weeks-1440.png","dashboard-trends.jpeg","e2e-admin-my-audits.jpeg","tester-drawer-2.jpeg","tester-drawer.jpeg","testers-tab-2.jpeg","testers-tab.jpeg"])]:
     for n in names:
         im = Image.open(os.path.join(src, n)); size, kb = save(im, os.path.join(root, prod, os.path.splitext(n)[0] + ".jpg"), 2400)
         print(prod, n, im.size, "->", size, kb, "KB")

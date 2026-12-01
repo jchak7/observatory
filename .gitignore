@@ -2,4 +2,9 @@ node_modules/
 .shots/
 .server.pid
 
+# capture tooling that names an internal sign-in element and a real ASIN
 scripts/capture-hawkeye-2x.js
+
+# agent task scratch (verify findings + proof screenshots stay on disk, not in history)
+.agents/
+.tmp-*.png
