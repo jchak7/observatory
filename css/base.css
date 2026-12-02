@@ -190,3 +190,11 @@ main { position: relative; z-index: 1; }
 .shortcuts li { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: rgb(var(--muted-rgb)); }
 .shortcuts kbd { font-family: var(--font-mono); font-size: 12px; color: rgb(var(--ink-rgb)); background: rgb(255 255 255 / .08); border: 1px solid var(--hair-2); border-bottom-width: 2px; border-radius: 6px; padding: 2px 8px; }
 .shortcuts .nav__icon { width: 32px; height: 32px; border: 1px solid var(--hair-2); }
+/* twelve chapters: the link row scrolls inside the pill instead of widening it past the viewport */
+.nav { max-width: calc(100vw - 24px); }
+.nav__links { position: relative; min-width: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.nav__links::-webkit-scrollbar { display: none; }
+.nav__link { flex: none; }
+.nav__links.has-more-r { mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
+.nav__links.has-more-l { mask-image: linear-gradient(90deg, transparent, #000 36px); -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px); }
+.nav__links.has-more-l.has-more-r { mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); }

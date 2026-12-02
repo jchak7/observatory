@@ -1130,11 +1130,698 @@ window.PORTFOLIO = {
         { was: '“Undetectable” or hidden operation', now: 'A declared user agent, hard timeouts on everything, and failures reported in the feed as they happen', why: 'A hang is a silent failure wearing a spinner — the one outcome this agent must never produce.' }
       ]
     }
+,
+
+    /* ───────────────────────── ELYXIS ───────────────────────── */
+    {
+      id: 'elyxis',
+      index: '08',
+      name: 'Elyxis',
+      kind: 'independent',
+      device: 'phone',
+      deviceHint: 'iPhone · iOS simulator · fixture account',
+      kicker: 'A/B testing for humans — one habit, one honest verdict',
+      period: 'Feb 2026 →',
+      platform: 'Mobile app · Android + iOS · web',
+      status: 'Live on Android · iOS on the simulator',
+      accent: '94 107 255',
+      accent2: '88 199 255',
+      glyph: 'elyxis',
+      meaning:
+        'It started life as a folder called “A:B Testing”, and the computer refused it: the colon is the Unix PATH separator, so Python’s venv would not build and Node’s shims broke. The first thing the product lost was its literal name. What replaced it sits two letters from elixir, the thing every wellness shelf sells and nobody tests. An elixir promises; Elyxis checks. The Iris mark tells the same story: scattered particles are your unknowns, and as evidence accumulates they condense into a ring of light. The arc length is the probability, and the gap that stays open is the uncertainty the product refuses to hide, so the ring never closes.',
+      plain:
+        'You test one change — matcha instead of coffee, magnesium for sleep — over a length the AI protocol designer chooses. Each evening you give one five-second rating; wearables sync in the background; at the end Elyxis returns a Bayesian verdict in plain words — “likely helped, 78%” — with its honest range, and says “no clear effect” when that is the truth. The screens below are real captures: most from the iOS simulator during the iOS bring-up on the fixture account (Aisha K.), the 99% report from an Android device against the live service, and the clinical PDF as the build renders it.',
+      brief:
+        '“The AI does work for the user, never to them.” — the signed MVP spec. Every screen is built from a Claude Design canvas in the Iris direction and is only accepted when an on-device capture matches its canvas side by side, in light and in dark. “All tests pass” is never acceptance.',
+      facts: ['5 tabs', 'Light + dark · AA in both', 'Bayesian verdicts', 'Day X of N, never a fixed 14', 'Clinical PDF for your doctor', 'Canvas-first builds'],
+      system: {
+        name: 'Iris',
+        display: 'Sora',
+        displayFont: "'Sora', Inter, sans-serif",
+        ui: 'Geist',
+        mono: 'Geist Mono',
+        colors: [
+          { name: 'Void', hex: '#06070D' },
+          { name: 'Raised', hex: '#0D0F1A' },
+          { name: 'Ion', hex: '#5E6BFF' },
+          { name: 'Photon', hex: '#A06BFF' },
+          { name: 'Spectra', hex: '#58C7FF' },
+          { name: 'Porcelain', hex: '#EEF1FF' },
+          { name: 'Aurora · helped', hex: '#3CE9B4', role: 'emerald' },
+          { name: 'Silver · no effect', hex: '#A9B2D6' },
+          { name: 'Ember · worse', hex: '#FF6B8F', role: 'ruby' }
+        ],
+        notes: [
+          'The mark is the system. The confidence ring on every report is the Iris itself — Spectra → Ion → Photon along the arc, the probability as its length, and a gap that stays open because a verdict is never 100% certain.',
+          '“No clear effect” has its own colour — Silver, not red. It is a real answer that usually saves the user money, never an error state; Aurora means likely helped and Ember is kept for “made it worse”.',
+          'Obsidian glass on a near-black void: a 7% indigo fill under blur, a 1-px hairline, a specular top edge, 28-px card corners and a solid frosted fallback for reduce-transparency. Sora for headlines and numerals, Geist for the interface, Geist Mono for data and letterspaced kickers.'
+        ],
+        demo: 'iris'
+      },
+      heroShot: 'assets/shots/elyxis/report-verdict.jpg',
+      scenes: [
+        {
+          title: 'Onboarding — a goal',
+          img: 'assets/shots/elyxis/onboarding-goal.jpg',
+          what: 'Step one of three: pick what you want more of. The first experiment will target it.',
+          design: [
+            'Four rows — Focus, Sleep, Energy, Calm — each with one line of meaning. Everything else can be tested later, and the screen says so.',
+            'The cost is stated before it is paid: a three-step strip, “1 of 3 · ~60 sec”, and “No account needed yet” under the button.',
+            'This flow exists because of a rejection: the first rebuild repainted the old onboarding in the new palette. The canvas was a new goal → curiosity → plan quiz, so the quiz was built.'
+          ]
+        },
+        {
+          title: 'Onboarding — curiosity',
+          img: 'assets/shots/elyxis/onboarding-curiosity.jpg',
+          what: 'Tap everything you have wondered about; the plan is designed around the goal you picked.',
+          design: [
+            'Each candidate carries a two-letter code in mono — A·B, Mg, Lt — like a table of elements, so the list reads as a set of variables rather than wellness tags.',
+            'One rule is printed where the choice is made: “One variable at a time — that’s what makes the answer trustworthy.”',
+            '“Not sure — surprise me” is a first-class exit, not a hidden link.'
+          ]
+        },
+        {
+          title: 'Your plan is ready',
+          img: 'assets/shots/elyxis/plan-ready.jpg',
+          what: 'The first experiment, designed: Matcha vs Coffee for Focus — the two conditions, a shuffled schedule and the reason.',
+          design: [
+            'The method is visible: the counter-balanced, shuffled schedule is drawn as A/B tiles, so “weekends and moods can’t tilt your result” is something you can see.',
+            'A “Why” box explains the choice in plain words — fast-acting, so two weeks gives a clean read. The length comes from the protocol designer; no screen hardcodes it.',
+            'One filled action, and “Swap the variable” as a quiet second door.'
+          ]
+        },
+        {
+          title: 'Start free — the verdict comes first',
+          img: 'assets/shots/elyxis/paywall.jpg',
+          what: 'The trial as a dated timeline: unlocked today, a reminder on Day 12, the first charge when the trial ends.',
+          design: [
+            'A timeline with real dates instead of a countdown — and the reminder date is computed, after a canvas-versus-build check found the reminder had been one day late.',
+            '“Cancel in two taps · Private by design · Day-12 reminder” sits above the button; “Continue on the free plan instead” sits below it.',
+            'Yearly is preselected and labelled, the monthly price is printed in full, and “$0 today” is the first thing in the fine print.'
+          ]
+        },
+        {
+          title: 'Today — the five-second check-in',
+          img: 'assets/shots/elyxis/today.jpg',
+          what: 'Day 8 of 14: where the experiment is leaning, tonight’s 1–10 rating, the one yes/no, and Save.',
+          design: [
+            '“Leaning: likely helps ~65%” over a shaded band labelled the honest range — never presented as a verdict before the protocol ends.',
+            'The rating is a row of ten numbers and one condition question; the optional note is collapsed. The core loop stays five seconds.',
+            'Data quality says “7 of 8 logged — missed Tuesday, fine. Honesty beats streaks.” A missed day is information, not a failure.'
+          ]
+        },
+        {
+          title: 'Light appearance',
+          img: 'assets/shots/elyxis/today-light.jpg',
+          what: 'The same screen in the light theme.',
+          design: [
+            'Light and dark are both first-class: every screen reads its colours from the theme, and AA contrast is tested in both.',
+            'Glass turns to frost; the Iris ramps keep their order, so the verdict colours mean the same thing in either theme.'
+          ]
+        },
+        {
+          title: 'Active experiment',
+          img: 'assets/shots/elyxis/experiment.jpg',
+          what: 'Magnesium vs none, Day 8 of 14: the lean, the counter-balanced schedule, data quality and the verdict date.',
+          design: [
+            'The schedule grid marks today with a hairline ring, logged days in the A/B tint and missed days with a dash — the whole protocol at a glance.',
+            '“Where it’s leaning · not a verdict yet” is an eyebrow on the card, not a footnote.',
+            'The verdict date is stated (“Fri Jul 10, with Day 14’s last check-in”) so the end is concrete, and tonight’s instruction (“Condition B — follow tonight’s habit, then log your rating”) is one line.'
+          ]
+        },
+        {
+          title: 'Experiment Lab',
+          img: 'assets/shots/elyxis/lab.jpg',
+          what: 'Templates by goal — Sleep, Calm, Focus, Mood — with search, counts and a Start on every row.',
+          design: [
+            'Each row names the comparison honestly (“Blue-Light Glasses vs. Baseline for Sleep”) with its length and outcome scale in mono beneath.',
+            'Long protocols that need a washout are shown with their real length and marked “Coming soon” rather than hidden or shortened — a capped protocol would produce a false “no clear effect”.'
+          ]
+        },
+        {
+          title: 'Reports',
+          img: 'assets/shots/elyxis/reports.jpg',
+          what: 'Every experiment with its ring and verdict chip — likely helped, no clear effect, likely hurt — and the one still running.',
+          design: [
+            'A running experiment is labelled “Day 9 of 14 · verdict in 5 days” and never counted as concluded.',
+            'The footer counts only finished experiments: “2 of 5 completed showed no clear effect. That’s normal — and it saved you money.”',
+            'Rings repeat the Iris grammar at list size, so a report is recognisable before its title is read.'
+          ]
+        },
+        {
+          title: 'Science Report — the verdict',
+          img: 'assets/shots/elyxis/report-verdict.jpg',
+          hint: 'Android · on device · live service',
+          what: 'A finished experiment: 99%, likely helped, “+3.2 points on your 1–10 scale”, and the story in plain words.',
+          design: [
+            'Three layers of the same answer: a probability in the ring, an effect size in the user’s own units, and a paragraph that keeps the uncertainty (“somewhere between 0.9 and 5.4 points”).',
+            'Result copy runs through a banned-terms check — no proof, proven, guaranteed or cure — enforced in the build, not left to the writer.',
+            'The headline is set in Sora at display size with the outcome in the user’s own words (“your Sleep Quality”).'
+          ]
+        },
+        {
+          title: 'Science Report — honest range',
+          img: 'assets/shots/elyxis/report-range.jpg',
+          hint: 'Android · on device · live service',
+          what: 'The range bar from “made it worse” through zero to “helped”, then what to do next.',
+          design: [
+            'The band is drawn on a scale that includes harm, so “helped” is always read against the possibility that it did not.',
+            '“Take this to your doctor” is the primary card — a clean clinical PDF built for a five-minute visit — and “Keep it in my routine” follows.',
+            'The footer states what the verdict rests on: “Shareable · 12/14 days logged”.'
+          ]
+        },
+        {
+          title: 'The clinical PDF',
+          img: 'assets/shots/elyxis/doctor-pdf.jpg',
+          frame: 'page',
+          hint: 'Report PDF · page 1 · fixture data',
+          what: 'Page one of the report a user can hand to a doctor: the verdict, the credible interval, what was tested and the data quality.',
+          design: [
+            'Paper, not glass: a report ID, the protocol, a 95% credible interval drawn as a band, and an on-day versus off-day chart whose whiskers are explained in a caption.',
+            'Excluded days are listed with their reason (“Jun 27 excluded — illness, flagged by you”), so the data quality line can be checked, not trusted.',
+            'Drawn to read identically in black and white, and to print on US Letter and A4.'
+          ]
+        },
+        {
+          title: 'Trends — honestly unavailable',
+          img: 'assets/shots/elyxis/trends-unavailable.jpg',
+          what: 'Biometric trends need on-device health data this build cannot read yet, so the tab says exactly that.',
+          design: [
+            'An unavailable state with a reason, what still works, and two exits — Check for an update, Back to Today.',
+            'The line under them is the product in nine words: “We don’t fake data we can’t read.”'
+          ]
+        },
+        {
+          title: 'Settings',
+          img: 'assets/shots/elyxis/settings.jpg',
+          what: 'Wearables and data, the evening reminder, appearance, ambient motion, support and privacy.',
+          design: [
+            'Integrations say what they are — Connected, or Coming soon — instead of showing switches that do nothing.',
+            'Ambient motion has its own toggle beside Appearance; sharing anonymised results is off by default; Export my data offers JSON and CSV.'
+          ]
+        }
+      ],
+      more: ['Age gate', 'Compliance step', 'Sign-up · Sign in with Apple', 'Health permissions priming', 'Reminder editor', 'Note sheet', 'Manage experiment', 'Export · delete account'],
+      motion: [
+        { name: 'Ring draw', spec: 'The confidence ring sweeps Spectra → Ion → Photon to its probability and stops short of closing' },
+        { name: 'Press', spec: 'A scale-and-snap press with a haptic tick on every tappable surface' },
+        { name: 'Shared element', spec: 'The ring on Today travels into the Science Report rather than reloading in place' },
+        { name: 'Sheets', spec: 'Drag to dismiss and swipe back; reveals stagger on first paint only' },
+        { name: 'Iris field', spec: 'Slow ambient particles behind the glass; switchable in Settings and off under reduced motion' }
+      ],
+      rejected: [
+        { was: 'Re-skinning the existing screens in the new palette', now: 'Building each new flow from its Claude Design canvas, accepted only by an on-device side-by-side in light and dark', why: '“Right palette, wrong screen.” A re-theme cannot produce a new flow — the rule that came out of it is: build only what is designed, and make the build prove the match.' },
+        { was: 'Liquid Carbon — mint on carbon', now: 'Iris — Ion, Photon and Spectra on a void', why: 'Signed over a second direction (Interval) on 16 Jun 2026: a ring that never closes says the product’s honesty in one mark.' },
+        { was: 'A second, AI-opinion report', now: 'One report, with its window and its limits stated', why: 'The disclaimer it would need is itself the dark pattern — “consult a doctor before believing this” admits the content is medical.' },
+        { was: 'Five to fifteen rated questions a day', now: 'One rated question; optional reflection questions only after it is saved', why: 'About ten usable days cannot carry five verdicts — roughly one in twenty would be a false “helped” by chance.' },
+        { was: 'A fixed “14 days” in the copy', now: '“Day X of N” everywhere, with N set by the protocol designer', why: 'The length is a statistical decision, so no screen is allowed to assume it.' },
+        { was: 'A match percentage for design fidelity', now: 'A gap list — Critical, Major, Minor — accepted at zero Critical and Major', why: 'A percentage invites negotiation; it is exactly the fake precision the product exists to reject.' }
+      ]
+    },
+
+    /* ───────────────────────── I'M OKAY ───────────────────────── */
+    {
+      id: 'imokay',
+      index: '09',
+      name: 'I’m Okay',
+      kind: 'independent',
+      device: 'phone',
+      deviceHint: 'Pixel 9 size · dark · demo household',
+      kicker: 'An India-first daily safety check-in for parents who live alone, and the family who worry about them',
+      period: 'Jan 2026 →',
+      platform: 'PWA · Android + iOS · native Android',
+      status: 'Live · imokay.in · 40 languages',
+      accent: '255 107 53',
+      accent2: '0 212 170',
+      glyph: 'imokay',
+      meaning:
+        'It is the sentence the whole product is built to carry. A parent sends it to a worried son or daughter once a day with one tap; on the day it does not arrive, the app notices — quietly — and tells the family.',
+      plain:
+        'The person sets one check-in a day, anchored to a routine they already keep — chai, puja, a walk. If the window passes without a tap, the server, never the phone, starts a gentle escalation to family over WhatsApp (email on the free plan). Around it: meals, medicine and water, a weekly summary and PDF, a monthly report card, an AI assistant called Nora, SOS, an elder mode, forty languages, five plans from ₹0 to ₹299. The screens below were captured from the app running locally — the same web build the Android and iOS shells load — on a seeded demo household: Shanti Rao, her daughter and her son, three weeks of check-ins, fake numbers, no real person.',
+      brief:
+        'Four rules from the first specification, kept ever since: the backend is the absolute authority; no panic UX — no countdowns, no red alerts, no urgency indicators; exactly-once delivery; server time only. “No panic, no emergency services, just gentle reassurance.”',
+      facts: ['One tap a day', 'WhatsApp-first escalation', '40 languages', 'Elder mode', '5 plans · ₹0–₹299', 'Native Android for alarms'],
+      system: {
+        name: 'Luminous glass',
+        display: 'Inter',
+        displayFont: "Inter, system-ui, sans-serif",
+        ui: 'Inter',
+        mono: 'Inter tabular',
+        colors: [
+          { name: 'Canvas', hex: '#050510' },
+          { name: 'Coral', hex: '#FF6B35' },
+          { name: 'Coral tail', hex: '#FF4E50' },
+          { name: 'Teal · safe', hex: '#00D4AA' },
+          { name: 'Light canvas', hex: '#FAF7F4' },
+          { name: 'Light coral', hex: '#E85D2A' },
+          { name: 'Success', hex: '#34D399', role: 'emerald' },
+          { name: 'Warning', hex: '#FBBF24', role: 'amber' },
+          { name: 'Error', hex: '#F87171', role: 'ruby' }
+        ],
+        notes: [
+          'Warm coral is the one action colour — Preview check-in, Tap to log, the plan you choose. Teal means safe: the Protection active dot, the shield, All clear today. Solid red is spent on one thing only: SOS.',
+          'Glass in five depths, from 3% to 15% white, over a slow mesh of violet, blue, green and a little red light; one token file serves the dark theme and the warm light theme, with every accent re-tuned for contrast on paper.',
+          'No panic is a constraint on the components, not a tone of voice: the home card has no countdown, a late check-in is amber and counted rather than hidden, and the reminder leads to exactly one button.'
+        ],
+        demo: 'checkin'
+      },
+      heroShot: 'assets/shots/imokay/home.jpg',
+      scenes: [
+        {
+          title: 'Home — all clear',
+          img: 'assets/shots/imokay/home.jpg',
+          what: 'The resting state: protection active, all clear today, and the small jobs of the day — water, meals, medicine — beneath.',
+          design: [
+            'The status card leads with reassurance (“Your family knows you’re safe”); its only button previews the check-in, so nothing on the home screen asks for urgency.',
+            'SOS is the one red element, a pill in the header away from where the thumb rests.',
+            'Water, meals and medicine are rows with an emoji anchor and “Tap to log” — for an elderly user the path is always a tap, never a form.'
+          ]
+        },
+        {
+          title: 'Time to check in',
+          img: 'assets/shots/imokay/checkin.jpg',
+          what: 'The window is open: one large coral button and an optional photo.',
+          design: [
+            'The copy says what the tap does for someone else: “Let your family know you’re okay. One tap is all it takes.”',
+            'The window, its expiry and any escalation are decided by the server on server time; the app only draws the state, so a wrong phone clock cannot raise a false alarm or hide a real one.',
+            'Attach Photo Proof is a quiet secondary control — optional, and never a condition of checking in.'
+          ]
+        },
+        {
+          title: 'Your week',
+          img: 'assets/shots/imokay/week.jpg',
+          what: 'Seven days of check-ins, meals and medicine, the streak, and this week against the last.',
+          design: [
+            'Each section is a row of seven cells — a tick for a confirmed day, a hollow cell for today — with a slim completion line under it.',
+            'Medicine adherence reads 13 of 14 doses (93%) and the single missed dose stays visible in its own cell rather than being rounded away.',
+            'A gap is flagged with a small pill (“Some missed”) inside its card — a note, not an alert.'
+          ]
+        },
+        {
+          title: 'Monthly report card',
+          img: 'assets/shots/imokay/report-card.jpg',
+          what: 'November at a glance: an A+ grade, 21 of 21 check-ins, on time, late and missed, and sharing with family.',
+          design: [
+            'A grade ring for the headline, then the three counts as bars — on time in emerald, late in amber, missed in red — so one late morning is counted, not hidden.',
+            'Sharing is a deliberate act: Choose Contacts, then WhatsApp or email. Nothing goes out on its own.',
+            'The best streak closes the page as encouragement, in warm ember rather than a badge.'
+          ]
+        },
+        {
+          title: 'Reminders',
+          img: 'assets/shots/imokay/reminders.jpg',
+          what: 'Meals, medicine and water as three tabs; each meal has its time, a Done state and a remove control.',
+          design: [
+            'A coral segmented control and one coral + in the header — the add action is always in the same place.',
+            'Rows carry large emoji anchors (sunrise, sun, moon) so a meal is recognised before its label is read — written for people whose eyesight is not what it was.'
+          ]
+        },
+        {
+          title: 'Ask Nora',
+          img: 'assets/shots/imokay/ask-nora.jpg',
+          what: 'The AI care assistant, in the Help & Support tab, with four starter questions.',
+          design: [
+            'Starter questions as tappable rows — what happens if I miss a check-in, how WhatsApp windows work — so nobody has to compose a question to begin.',
+            'The boundary is printed under the input: responses are automated, and urgent issues go to a human by email. Nora explains the app; she is not an emergency service.'
+          ]
+        },
+        {
+          title: 'Settings',
+          img: 'assets/shots/imokay/settings.jpg',
+          what: 'Appearance, language, the check-in schedule, “Send I’m Safe after check-in”, time zone, phone, pause and safety profile.',
+          design: [
+            'Every setting is a sentence with a one-line explanation beneath it; the phone number is masked (“+91 •••• ••05”) even to its owner.',
+            'Pause check-ins is a first-class row for travel and hospital stays, so a planned absence never becomes a false alarm.'
+          ]
+        },
+        {
+          title: 'Choose your plan',
+          img: 'assets/shots/imokay/pricing.jpg',
+          what: 'Five plans in rupees; the current one marked, monthly or yearly, and what each one adds.',
+          design: [
+            'The free plan is complete — a check-in, one emergency contact, escalation by email — and the paid tiers are priced to cover WhatsApp delivery, the channel that costs money to send.',
+            'Each tier is a card with a plain checklist; the current plan is stated at the top with its own Cancel Subscription control.'
+          ]
+        },
+        {
+          title: 'Legal disclaimer',
+          img: 'assets/shots/imokay/disclaimer.jpg',
+          what: 'The first onboarding step: what the app is, what it is not, and an explicit acceptance.',
+          design: [
+            'The boundary comes before any feature: a daily reassurance app, not a substitute for professional emergency services.',
+            'Continue stays disabled until the box is ticked — the only place in the product where the user is made to stop and read.'
+          ]
+        },
+        {
+          title: 'Elder mode',
+          img: 'assets/shots/imokay/elder-mode.jpg',
+          what: 'The same home for an elderly user: bigger type, bigger targets, fewer tabs, today’s jobs as chips.',
+          design: [
+            'Titles and buttons grow (status titles from 1.25 to 1.75 rem, the check-in button to at least 80 px tall) and the tab bar drops to four — Home, Family, History, Settings.',
+            'Meals, medicine and water become counters at the top (Meals 0/3, Meds 0/2) so the day can be read in one glance.'
+          ]
+        },
+        {
+          title: 'Light appearance',
+          img: 'assets/shots/imokay/light-theme.jpg',
+          hint: 'Pixel 9 size · light · demo household',
+          what: 'The same home in the light theme — the app follows the system or a manual choice.',
+          design: [
+            'A warm paper canvas (#FAF7F4) instead of white, with coral deepened to #E85D2A and teal to #0D9373 so both clear contrast on light ground.',
+            'Glass becomes frosted paper; the semantics do not move between themes.'
+          ]
+        }
+      ],
+      more: ['History', 'Contacts', 'Safety coins', 'Doctor visits', 'Caregiver portal', 'Weekly PDF over WhatsApp', 'SOS', 'Fall detection (native Android)'],
+      motion: [
+        { name: 'Spring', spec: 'A 500 ms spring (cubic-bezier(.34,1.56,.64,1)) for appearing cards and presses' },
+        { name: 'Expo-out', spec: '150 / 280 / 400 ms on one expo curve for everything else' },
+        { name: 'Check-in', spec: 'Confirming swaps the card to All clear in place — no page reload, no confetti' },
+        { name: 'Mesh', spec: 'Soft violet, blue, green and red glows drift behind 40-px-blur glass' },
+        { name: 'Calm by default', spec: 'No countdown timers or pulsing alarms on the home screen; the reminder is a gentle prompt that leads to one button' }
+      ],
+      rejected: [
+        { was: 'A Capacitor-only mobile app', now: 'A second, fully native Android client — Kotlin, Compose, WorkManager, alarm receivers — beside the PWA', why: 'Android throttles background web views; for a safety product the alarm that does not fire is the whole failure mode.' },
+        { was: 'Countdowns, red alerts and urgency', now: 'A gentle reminder, then a quiet sequential escalation to family', why: 'The product exists to remove anxiety; a UI that manufactures it would defeat the point.' },
+        { was: 'Trusting the phone’s clock', now: 'Server time only — the client renders server state and makes no safety decisions', why: 'A missed check-in is a safety decision, and a wrong client clock must never be able to make it.' },
+        { was: 'SMS and email as the main channel', now: 'WhatsApp first, email on the free plan', why: 'India-first: WhatsApp is where families already are.' },
+        { was: 'Schedule details on the dashboard', now: 'Removed from the home screen', why: 'Asked for by the user — reassurance first, not more information to read.' },
+        { was: 'A Lovable prototype (Vite + shadcn)', now: 'A Next.js + Express monorepo in which the backend owns every safety rule', why: 'The prototype proved the idea; the product needed one place that decides what is safe.' }
+      ]
+    },
+
+    /* ───────────────────────── LEADSHALA ───────────────────────── */
+    {
+      id: 'leadshala',
+      index: '10',
+      name: 'LeadShala',
+      kind: 'independent',
+      kicker: 'The studio’s own website — “attention in, customers out”, told as one scroll-driven signal',
+      period: 'Sep 2026',
+      platform: 'Website · Next.js 16 · WebGL',
+      status: 'Live · leadshala.com since 28 Sep 2026',
+      accent: '255 90 31',
+      accent2: '106 236 196',
+      glyph: 'leadshala',
+      meaning:
+        'LeadShala is the studio; the site’s direction was called “Signal to Customer”. One point of light — the signal — enters with a visitor’s attention and travels through the three things the studio sells: ads that attract, pages that convert, apps that bring people back.',
+      plain:
+        'LeadShala designs, builds and markets apps and websites for businesses in the US, UK and Australia. The home page tells that as one machine: as you scroll, a WebGL particle signal runs through Attract (ads and search), Convert (a page assembling from wireframe to finished) and Retain (a loop inside a phone). Then service pages, the work, the studio’s own products, the story and a 30-minute call. Captured from the production build running locally, at 1600 × 1000.',
+      brief:
+        '“Rebuild the site as a production codebase; carry over what is real from the old WordPress site and leave out what is not.” The load-bearing rule of the rebuild: delete an unsourced claim, do not reword it. Every number that survived traces to a client report, a legal document or a confirmation.',
+      facts: ['~10 kB WebGL engine', 'Static pages · one API route', 'No cookies · no banner', 'Lighthouse desktop 100', '43 real reviews kept', 'No prices on builds'],
+      system: {
+        name: 'Signal',
+        display: 'Mona Sans',
+        displayFont: "'Mona Sans', Inter, sans-serif",
+        ui: 'Mona Sans',
+        mono: 'Martian Mono',
+        colors: [
+          { name: 'Ink 950', hex: '#060609' },
+          { name: 'Ink 850', hex: '#121417' },
+          { name: 'Ink 700', hex: '#26292E' },
+          { name: 'Paper', hex: '#F4F0E7' },
+          { name: 'Mute', hex: '#9B9891' },
+          { name: 'Ember', hex: '#FF5A1F' },
+          { name: 'Ember hot', hex: '#FFC086' },
+          { name: 'Ember deep', hex: '#E0470E' },
+          { name: 'Radar', hex: '#6AECC4' }
+        ],
+        notes: [
+          'One accent, and it is the signal: ember. Paper-white type on ink, and a cool radar green kept for instruments — the page-speed gauge — never for decoration.',
+          'Every scene is a pure function of scroll progress: a CSS sticky stage holds the canvas and ScrollTrigger only reports p. No pinning, no pin-spacers, nothing that fights the page.',
+          'Mona Sans for everything addressed to a buyer, Martian Mono for eyebrows and labels — both self-hosted variable fonts. The Latin subset has no → glyph, so large type is never allowed one.'
+        ],
+        demo: 'signal'
+      },
+      heroShot: 'assets/shots/leadshala/hero.jpg',
+      scenes: [
+        {
+          title: 'Attention in. Customers out.',
+          img: 'assets/shots/leadshala/hero.jpg',
+          what: 'The hero: the promise in two lines, two calls to action, and the signal arriving on an arc.',
+          design: [
+            'The ember full stop is the only colour in the headline; the signal enters from the right and carries the eye down to the buttons.',
+            'A 30-minute call is the primary action and a free growth teardown the secondary — the two ways a buyer actually starts.',
+            'A mono strip along the bottom lists the commitments — fixed-scope sprints, weekly demos, you own the code, a 30-day money-back guarantee — and what the studio has built itself.'
+          ]
+        },
+        {
+          title: 'One team. One machine.',
+          img: 'assets/shots/leadshala/one-team.jpg',
+          what: 'The bridge into the engine: marketing, website and app, built by one team to hit one number.',
+          design: [
+            'A slow ember point waits in the dark while the line is read, then the scene begins as the page scrolls — the next section is a machine you run.',
+            'Three stage tabs (01 Attract, 02 Convert, 03 Retain) appear top right with their own progress lines and stay for the whole engine.'
+          ]
+        },
+        {
+          title: '01 — Attract',
+          img: 'assets/shots/leadshala/attract.jpg',
+          what: 'Ads and search that bring in buyers, not just clicks: the signal streaks past ad cards into a dashboard.',
+          design: [
+            'Particles leave a trail through faint ad-card outlines; the destination is a small reporting card with a rising line — the thing a client actually checks.',
+            'The services underneath are chips (Meta Ads, Google Ads, SEO, Conversion tracking) and one “Explore digital marketing →”.'
+          ]
+        },
+        {
+          title: '02 — Convert',
+          img: 'assets/shots/leadshala/convert.jpg',
+          what: 'Pages that load fast and ask clearly: a wireframe fills in, stage by stage, until a finished landing page stands in its place.',
+          design: [
+            'The page assembles from WIREFRAME → TYPE → IMAGERY → LIVE, the steps printed in mono beside it, ending on a paper-white page that reads “Your offer, said plainly.”',
+            'A page-speed gauge in radar green turns as it loads — the one place the second colour is used.'
+          ]
+        },
+        {
+          title: '03 — Retain',
+          img: 'assets/shots/leadshala/retain.jpg',
+          what: 'An app that brings customers back after the first sale: the signal enters a phone outline and becomes a loop.',
+          design: [
+            'The stream that has been travelling in one direction for the whole engine turns into a ring — the repeat customer drawn as geometry.',
+            'Under it: iOS, Android, cross-platform, dashboards and internal tools, and “Explore app development →”.'
+          ]
+        },
+        {
+          title: 'Service page',
+          img: 'assets/shots/leadshala/service.jpg',
+          what: 'Digital marketing: “Ads and search that bring in buyers.” — the stage eyebrow carried over from the home page.',
+          design: [
+            'Each service page opens on the same signal at rest and the same two actions, so arriving from search feels like arriving from the home page.',
+            'Below the fold the offer is four cards — Meta Ads, Google Ads, SEO, Conversion tracking — each one sentence long.'
+          ]
+        },
+        {
+          title: 'Work — problem, build, result',
+          img: 'assets/shots/leadshala/work.jpg',
+          what: 'Websites and ads for home-service businesses and the studio’s own products, filterable by Apps, Websites and Marketing.',
+          design: [
+            'Every card uses a real client report or dashboard as its image, with the headline number set over it.',
+            'Cards share one structure — problem, build, result — so a buyer can compare jobs without reading them.',
+            'One client is named; the others are described by trade and city.'
+          ]
+        },
+        {
+          title: 'Our own products',
+          img: 'assets/shots/leadshala/products.jpg',
+          what: 'Elyxis, I’m Okay and GlassBox, each with what was built, the platforms and the stack.',
+          design: [
+            'The studio’s products are its proof of build: the same page that sells development shows apps it designed, built and shipped end to end.',
+            'Each product is a two-column spread — what we built, platforms, stack, live link — beside its real screens.'
+          ]
+        },
+        {
+          title: 'About',
+          img: 'assets/shots/leadshala/about.jpg',
+          what: '“One team. Built in India. Focused on your growth.” — the story since 2018, as text.',
+          design: [
+            'No founder photo, no team grid, no head count: the team is described as a team, and the story carries the page.',
+            'No working hours, time-zone promises or reply-time claims — a promise not made cannot be broken.'
+          ]
+        },
+        {
+          title: 'Contact',
+          img: 'assets/shots/leadshala/contact.jpg',
+          what: 'Book a 30-minute strategy call — a scheduler, and a short form for those who would rather write.',
+          design: [
+            'Forms are server actions with a honeypot and a minimum fill time; they work with JavaScript off and validate on the server.',
+            'There is no phone number by design, and until lead delivery is configured the form says “book a call instead” rather than silently dropping the message.'
+          ]
+        }
+      ],
+      more: ['Website development', 'App development', 'Five case studies', 'Reviews', 'Project planner (/api/brief)', 'Privacy & Terms'],
+      motion: [
+        { name: 'Signal', spec: 'A hand-written point-sprite WebGL engine (~10 kB gzipped); the hero ran 15,620 particles at 120 fps on a 120 Hz Mac' },
+        { name: 'Sticky stage', spec: 'Scenes are a function of scroll progress p on a CSS sticky stage — no pinning' },
+        { name: 'Smooth scroll', spec: 'Lenis, with GSAP ScrollTrigger reporting progress' },
+        { name: 'Curves', spec: 'Expo-out (.16, 1, .3, 1) for entrances, quart in-out between stages' },
+        { name: 'Assembly', spec: 'The Convert page builds wireframe → type → imagery → live as the stage advances' }
+      ],
+      rejected: [
+        { was: 'three.js + React Three Fiber', now: 'A plain WebGL point-sprite engine, about 10 kB gzipped', why: 'Over 150 kB for features a 2D point-sprite scene never uses — a budget decision dressed as a library choice.' },
+        { was: 'GSAP pinning with pin-spacers', now: 'A CSS sticky stage; ScrollTrigger only reports progress', why: 'The scene is already a pure function of p, so pinning would add layout work for nothing.' },
+        { was: '“1,000 organisations”, “5–10x ROI”, the counters', now: 'Deleted, not reworded', why: 'There was no source for any of them.' },
+        { was: '58 client logos, 24 team members, 104 portfolio items', now: 'Dropped', why: 'Every one was WordPress theme demo content — the old social proof was furniture.' },
+        { was: 'Prices on apps and websites', now: '“Quote after a call”; marketing keeps its published prices', why: 'Builds are scoped on a call; retainers are a known product.' },
+        { was: 'Forms that quietly print to a server log', now: 'A visible “book a call instead” until delivery is configured', why: 'A visible fallback beats a black hole.' }
+      ]
+    },
+
+    /* ───────────────────────── YC HIRING RADAR ───────────────────────── */
+    {
+      id: 'radar',
+      index: '11',
+      name: 'YC Hiring Radar',
+      kind: 'independent',
+      kicker: 'Every hiring YC company in one page, each role banded by whether it can actually hire me',
+      period: 'Aug – Sep 2026',
+      platform: 'Web dashboard · one HTML file',
+      status: 'Personal tool · data as of 20 Sep 2026',
+      accent: '242 102 37',
+      accent2: '63 178 127',
+      glyph: 'radar',
+      meaning:
+        'A radar sweeps a wide field and lights up only what is in range. That is the job: about 1,500 Y Combinator companies are hiring at any moment, and the page exists to show the few roles that fit, can be done from India and need no US visa, and to say plainly why the rest do not.',
+      plain:
+        'A searchable dashboard built from a scrape of the public YC directory: every hiring company, its open roles with salary, experience and visa terms, founders, careers page and, where one is published, a contact email. Each role gets one band (Apply now, Relocate, Stretch or Skip) with the reasons printed beside it. Each company gets a two-sentence opener written from its own job description, open GitHub issues a PR could start from, and Apply and Gmail-draft buttons. Nothing is sent from the page.',
+      brief:
+        'The question was where I could actually get hired. The first version tiered companies by fit and buried the answer: a quarter of every tier wanted six-plus years, and 231 new-grad roles never surfaced. The fix kept the tiers and added a band on every role, so the question is answered per job, not per company.',
+      facts: ['1,477 hiring companies', '6,151 roles indexed', 'One band per role', 'Drafts only · nothing auto-sends', 'Dark + light', 'One self-contained file'],
+      system: {
+        name: 'Radar',
+        display: 'Bricolage Grotesque',
+        displayFont: "'Bricolage Grotesque', Inter, sans-serif",
+        ui: 'Instrument Sans',
+        mono: 'JetBrains Mono',
+        colors: [
+          { name: 'Ground', hex: '#0E1116' },
+          { name: 'Panel', hex: '#151B23' },
+          { name: 'Panel 2', hex: '#1B222C' },
+          { name: 'Ink', hex: '#E9E6E0' },
+          { name: 'Muted', hex: '#8D96A2' },
+          { name: 'YC orange', hex: '#F26625' },
+          { name: 'Fits · ok', hex: '#3FB27F', role: 'emerald' },
+          { name: 'Info', hex: '#5A93FF' },
+          { name: 'Stretch · warn', hex: '#E3A008', role: 'amber' },
+          { name: 'Skip · bad', hex: '#E5484D', role: 'ruby' }
+        ],
+        notes: [
+          'One accent, borrowed from the directory it reads: YC orange marks the title’s full stop, the active filter and the company card’s edge. Everything that judges a role uses the four state colours instead: green fits, blue informs, amber stretches, red skips.',
+          'Numbers and machine words are set in JetBrains Mono: the stat strip, the batch, salary ranges, issue repos and every band label. Prose, including the tailored openers, is in Instrument Sans, so a reader can tell data from writing at a glance.',
+          'Light and dark are both complete token sets, chosen by the system setting. The light theme darkens every state colour so each one still passes contrast on paper white.'
+        ],
+        demo: 'fitband'
+      },
+      heroShot: 'assets/shots/radar/overview.jpg',
+      scenes: [
+        {
+          title: 'The radar, filtered to fit',
+          img: 'assets/shots/radar/overview.jpg',
+          what: 'The default view: Tier A (my lanes, remote worldwide, no visa needed), 78 companies and 102 roles out of 1,477 hiring.',
+          design: [
+            'The subtitle states the data’s age and sources before anything else: when the jobs were scraped, when the GitHub issues were last verified, and that the refresh only runs while the Mac is awake.',
+            'The stat strip is the filter’s result, not a dashboard ornament. Every chip and dropdown recounts it, down to “0 contacted”.',
+            'The tier legend sits under the toolbar in plain words, so A, B and D never have to be remembered.'
+          ]
+        },
+        {
+          title: 'One company, everything needed to act',
+          img: 'assets/shots/radar/company-card.jpg',
+          what: 'MixRank: the tailored opener, two roles banded Fits you, the apply channels, the founder, and a status and note row.',
+          design: [
+            'The opener is written from the company’s own job description and maps one real proof to the role. Under it, in italics, the fit check says where the claim is weak (here: probably over-qualified).',
+            'Each role row reads left to right as a decision: tier, band, title, salary, location, experience, then the visa line in green or red.',
+            'Where no address is published the card says so (“no address found: use founder LinkedIn”) instead of guessing one.'
+          ]
+        },
+        {
+          title: 'A lane at a time',
+          img: 'assets/shots/radar/lane-qa.jpg',
+          what: 'The QA/SDET lane chip: Anima’s Staff QA Engineer, banded Stretch because it asks for six-plus years.',
+          design: [
+            'Lane chips match the five kinds of role I apply for, so a session can stay in one lane.',
+            'The reasons are printed, not implied: “6+ yrs needed · remote worldwide · over-levelled for your 0–5 yrs”.',
+            'When the job description demands its own form, the apply button turns solid orange and says “REQUIRED form”.'
+          ]
+        },
+        {
+          title: 'A PR before the email',
+          img: 'assets/shots/radar/pr-issues.jpg',
+          what: 'The “can contribute a PR” filter: open, unassigned GitHub issues per company, with a lane tag where one matches my stack.',
+          design: [
+            'The issue block carries its own verification line: unassigned, checked on a stated date, dependency bumps removed.',
+            'Issues outside my stack are labelled “outside your stack” rather than hidden, so the list stays honest about how much of it is reachable.',
+            'Here Veryfi’s opener is flagged in amber as a weak fit; the page says so before I write to them.'
+          ]
+        },
+        {
+          title: 'Tier D — the relocation track',
+          img: 'assets/shots/radar/relocate.jpg',
+          what: 'Onsite roles kept only where the visa allows a move: Instacart’s iOS, front-end, infrastructure and Android roles, each banded Relocate.',
+          design: [
+            'Relocate gets its own band and colour, separate from Apply now, so a move abroad is never confused with a remote role.',
+            'Onsite roles marked US citizen or US visa only are left out entirely, however good the fit.'
+          ]
+        },
+        {
+          title: 'Filters that recount',
+          img: 'assets/shots/radar/filters.jpg',
+          what: 'Fits me, has GitHub and the AI/LLM lane together: five companies, five roles, three issues a PR could start from.',
+          design: [
+            'Active chips take the orange ring; everything else stays quiet, so the current question is readable from the toolbar alone.',
+            'The toolbar is sticky; the counts above it change with every click.'
+          ]
+        },
+        {
+          title: 'All companies',
+          img: 'assets/shots/radar/all-companies.jpg',
+          what: 'With the fit filter off: 1,547 companies, 6,151 roles, 224 published emails, 145 issues, 192 roles that fit.',
+          design: [
+            'The unfiltered view uses the same cards; nothing is redesigned for scale, only counted.',
+            'Delisted companies stay in the data with a badge rather than disappearing between refreshes.'
+          ]
+        },
+        {
+          title: 'Coverage, honestly',
+          img: 'assets/shots/radar/coverage.jpg',
+          what: 'The footer: what was collected, for how many companies, how each badge is scored, and what is still missing.',
+          design: [
+            'It states the gaps: emails were found for some companies and none were guessed, contact details for about 1,300 companies are still queued, unverified GitHub name matches were rejected.',
+            'Every badge on the page is defined here in one sentence, including what “Gmail draft” does: it opens a draft and sends nothing.'
+          ]
+        },
+        {
+          title: 'Light theme',
+          img: 'assets/shots/radar/light-theme.jpg',
+          what: 'The same MixRank card in the light theme, chosen from the system setting.',
+          design: [
+            'Paper white with warm panels; orange darkens to #E05A1B and every state colour is re-tuned for contrast on white.',
+            'Nothing changes but the tokens: same layout, same type, same reading order.'
+          ]
+        }
+      ],
+      more: ['Status and notes per company', 'Gmail draft composer', 'Copy for LinkedIn DMs', 'Apply-channel filter', 'Twice-daily scheduled refresh'],
+      motion: [
+        { name: 'Recount', spec: 'Every filter change recounts the stat strip immediately; there is no loading state because the data ships inside the page' },
+        { name: 'Sticky toolbar', spec: 'Search, tier, lanes and status stay pinned while the company cards scroll beneath' },
+        { name: 'Copy', spec: '⧉ Copy turns into a confirmed state, so a pasted opener is never in doubt' }
+      ],
+      rejected: [
+        { was: 'Tiers as the only answer', now: 'A band on every role: Apply now, Relocate, Stretch, Skip, with the reasons', why: '25–28% of every tier wanted six-plus years, and 231 “new grads ok” roles were never surfaced.' },
+        { was: 'Every fit role as a lead', now: '1,209 onsite US-citizen-only roles left out', why: 'A role that cannot legally hire me is not a lead, however good the fit.' },
+        { was: 'Guessed email addresses', now: 'Published addresses only; otherwise “use founder LinkedIn”', why: 'Most startups publish none, and a guessed address is a fabricated fact.' },
+        { was: 'Dropping or overselling poor-fit openers', now: '76 openers dimmed with a written fit note', why: 'The honest note is more useful than a confident pitch I could not back up.' },
+        { was: 'Removing delisted companies', now: 'Kept, with a badge', why: 'A delisting is information.' },
+        { was: 'Sending from the dashboard', now: 'Gmail drafts and a copy button; nothing auto-sends', why: 'Every message goes out by hand, after I have read it.' }
+      ]
+    }
+
+
   ],
 
   process: [
     { n: '01', title: 'Read everything first', body: 'The SOP corpus, the old tool, the spreadsheet, the colleague’s script. Rules come from the source, never from general knowledge.' },
-    { n: '02', title: 'Name it', body: 'A codename with a meaning — Hawkeye, HALO, Umbra, Pulse, Cue, Patchbay, Glassbox — so the product has a character before it has a screen.' },
+    { n: '02', title: 'Name it', body: 'A codename with a meaning — Hawkeye, HALO, Umbra, Pulse, Cue, Patchbay, Glassbox, Elyxis, I’m Okay — so the product has a character before it has a screen.' },
     { n: '03', title: 'Design the surfaces', body: 'Tokens first, then shapes, spacing, type and motion. A colour pass is not a design pass.' },
     { n: '04', title: 'Build with agents in the loop', body: 'Design documents, plans and implementation run through AI coding agents; I direct, review and correct.' },
     { n: '05', title: 'Judge from screenshots', body: 'Idle state, a run in flight, the finished verdict, the dense surfaces — in a real browser, before anything is called done.' },

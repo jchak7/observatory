@@ -1,6 +1,6 @@
 # Observatory — design portfolio
 
-A single-page, motion-driven design portfolio for seven products: **Hawkeye**, **HALO**, **Umbra**, **Pulse** — four internal Amazon Appstore & Fire TV tools — and three independent products built outside Amazon: **Cue** (in build, Stages A/B/C merged, shown from the running app on labelled fixture data), **Patchbay** and **Glassbox** (both open source on github.com/jchak7). Every card and chapter carries a classification chip — "Amazon internal" or "Independent" — driven by `kind: 'independent'` in `data.js`.
+A single-page, motion-driven design portfolio for eleven products: **Hawkeye**, **HALO**, **Umbra**, **Pulse** — four internal Amazon Appstore & Fire TV tools — and seven independent products built outside Amazon: **Cue** (in build, Stages A/B/C merged, shown from the running app on labelled fixture data), **Patchbay** and **Glassbox** (both open source on github.com/jchak7), **Elyxis** and **I’m Okay** (the two shipped mobile apps), the **LeadShala** website and **YC Hiring Radar** (a personal job-search dashboard). Every card and chapter carries a classification chip — "Amazon internal" or "Independent" — driven by `kind: 'independent'` in `data.js`.
 Static site, no build step, no framework. Works offline (fonts and libraries are vendored).
 
 ## Open it
@@ -12,9 +12,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "c:\ASQS_Updates\portfolio\s
 That serves `http://127.0.0.1:8787/index.html` and opens it. `-Stop` stops the server.
 Double-clicking `index.html` also works (file://), but a server is safer for fonts and the WebGL shader.
 
-Keyboard: `1`–`7` chapters · `J` / `K` next / previous section · `T` top · `?` shortcuts.
+Keyboard: `1`–`9` chapters · `J` / `K` next / previous section · `T` top · `?` shortcuts.
 
-The **Index** shelf (the seven product cards) is a plain horizontal gallery: the page scrolls past it normally, and the cards move only when asked — the ‹ › paddles under the cards, a mouse drag, a swipe, Shift + wheel (or a sideways trackpad gesture), or ← → while a card has focus. A counter (`01–03 / 07`), a progress line and edge fades say where you are; the paddles disable at either end. It used to be a pinned section that turned vertical scrolling into sideways motion; that read as a broken page (Nov 27 2026), so it was removed.
+The **Index** shelf (the eleven product cards) is a plain horizontal gallery: the page scrolls past it normally, and the cards move only when asked — the ‹ › paddles under the cards, a mouse drag, a swipe, Shift + wheel (or a sideways trackpad gesture), or ← → while a card has focus. A counter (`01–03 / 10`), a progress line and edge fades say where you are; the paddles disable at either end. It used to be a pinned section that turned vertical scrolling into sideways motion; that read as a broken page (Nov 27 2026), so it was removed.
 
 ## Files
 
@@ -48,6 +48,14 @@ In `data.js`, append to the product's `scenes` array:
 
 `tall: true` makes a full-page capture pan slowly inside the window; `frame: 'pill'` uses the floater frame.
 
+Phone products (Elyxis, I’m Okay) set `device: 'phone'` and a `deviceHint` on the product. Their captures are shown whole on a
+stage inside the same window — the HALO floater's approach — instead of being cropped to 16:10, and the shelf card shows the
+screen whole as well. A scene can override the stage with `frame: 'page'` (a document, e.g. the Elyxis clinical PDF), a
+`hint` (the mono line top-left, e.g. which device and data the capture came from) and an optional `note`.
+
+With more than about ten chapters the nav's link row scrolls inside the pill: the edge with more links fades, and the active
+chapter's link is kept in view. Number keys reach chapters 1–9.
+
 ## Regenerating the screens
 
 - `scripts/capture-hawkeye-2x.js` — Playwright snippet (run through the Playwright MCP `browser_run_code_unsafe` with `filename`): opens a 1600×1000 context at **2× device scale**, walks every Hawkeye view with the sign-in banner hidden and writes PNGs to `assets/shots/hawkeye/raw2x/`. Hawkeye must be running on `127.0.0.1:8000`.
@@ -58,6 +66,11 @@ In `data.js`, append to the product's `scenes` array:
 - Every framed screen opens full-size in a lightbox on click (← → to step through a product, Esc to close). A product or scene with `concept: true` in `data.js` gets a `Concept` chip in the window bar; nothing is flagged that way today.
 
 ## Where the screenshots came from
+
+- Elyxis: the app repo's own fidelity captures (`docs/render/`). Thirteen are the iOS bring-up walk on the iOS simulator with the fixture account (Aisha K.); the two report screens are an Android device against the live service (`shakedown-4`); the clinical PDF is page one of the built report on fixture data. Composite canvas-versus-build side-by-sides were deliberately not used — only single captures of the build.
+- I’m Okay: captured Dec 2 2026 from the app running locally — `apps/api` (Express, local Postgres, `NODE_ENV=development`) and `apps/web` (the Next.js build the Android and iOS shells load) — at the Pixel 9 viewport, 412 × 915 at 2×, dark theme, with one light capture. Data is a seeded demo household from `scripts/seed-imokay-demo.cjs` (fictional people, fake numbers, example.com emails); no real account was used. The Next.js dev badge is hidden in the capture script. Run `scripts/capture-imokay.py`, then export with `scripts/export-shots.py`.
+- LeadShala: captured Dec 2 2026 from the production build (`next build && next start`) at 1600 × 1000 at 2×, Chrome with SwiftShader so the WebGL scenes render headless (`scripts/capture-leadshala-home.py`, `scripts/capture-leadshala-pages.py`). The reviews page (reviewers' personal photos) and the case-study pages are left out on purpose.
+- YC Hiring Radar: the claude.ai artifact exported as one HTML file (data as of the 20 Sep 2026 scrape) and rendered locally with Playwright at 1440 × 900 at 2× (`scripts/capture-radar.py`); Google Fonts requests are served from local `@fontsource` files so the page renders in its own typefaces. The per-company status store is empty in the export, so the page reads “0 contacted”. Gmail drafts were not opened.
 
 - Hawkeye: captured live from the running app on `127.0.0.1:8000` (sign-in banner hidden), Nov 24 2026.
 - HALO: `halo/.agents/screenshots/` (screenshot-mode captures, v0.2.0).
