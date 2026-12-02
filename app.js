@@ -25,10 +25,9 @@
     imokay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.3-3 7.7-7 9.5-4-1.8-7-5.2-7-9.5V6z"/><path d="M8.6 12.2l2.3 2.3 4.6-4.8"/></svg>',
     leadshala: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 18.5C8 18.5 9 9.5 14 7.5"/><circle cx="17.2" cy="6.4" r="2.6" fill="currentColor" stroke="none"/></svg>',
     radar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.8" opacity=".6"/><path d="M12 12l6.3-6.3"/><circle cx="15.6" cy="9.1" r="1.3" fill="currentColor" stroke="none"/></svg>',
-    brain: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="12" cy="17.5" r="2.6" fill="currentColor" stroke="none"/><path d="M7.8 8.4l3 7M16.6 7.8l-3.4 7.6M8.2 7h7.6" opacity=".7"/></svg>',
     mark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9.5" opacity=".55"/><circle cx="12" cy="12" r="5.5" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3" opacity=".7"/></svg>'
   };
-  const AR = { hawkeye: '16 / 10', halo: '1600 / 1020', umbra: '16 / 10', pulse: '16 / 10', cue: '16 / 10', patchbay: '16 / 10', glassbox: '16 / 10', elyxis: '16 / 10', imokay: '16 / 10', leadshala: '16 / 10', radar: '16 / 10', brain: '16 / 10' };
+  const AR = { hawkeye: '16 / 10', halo: '1600 / 1020', umbra: '16 / 10', pulse: '16 / 10', cue: '16 / 10', patchbay: '16 / 10', glassbox: '16 / 10', elyxis: '16 / 10', imokay: '16 / 10', leadshala: '16 / 10', radar: '16 / 10' };
   // Classification shown on every card and chapter: four products are internal tools built for Amazon Appstore & Fire TV
   // quality; the rest are independent, built outside Amazon on his own time.
   const KIND = (p) => p.kind === 'independent'
@@ -149,6 +148,12 @@
         <div class="ci"><span class="ci__status"><i></i>Protection active</span>
           <div class="ci__pending"><b>Time to check in</b><p>Let your family know you're okay. One tap is all it takes.</p><button type="button" class="ci__btn">✓ Tap to log</button></div>
           <div class="ci__done"><b><span class="ci__shield">${GLYPH.imokay}</span>All clear today</b><p>Your family knows you're safe. Next check-in tomorrow, 08:30.</p></div></div></div>`;
+      case 'fitband': return `<div class="demo demo--fitband" data-demo="fitband"><span class="demo__label">Fits you · one band per role</span><div class="demo__grid"></div>
+        <div class="fb"><button type="button" class="fb__chip" aria-pressed="false">hide poor fits</button>
+          <div class="fb__row"><span class="fb__band fb__band--now">✓ Apply now</span><b>Junior Software Engineer</b><em>new grads ok · remote worldwide</em></div>
+          <div class="fb__row"><span class="fb__band fb__band--reloc">Relocate</span><b>Senior iOS Engineer</b><em>onsite abroad · they sponsor visas</em></div>
+          <div class="fb__row fb__row--poor"><span class="fb__band fb__band--stretch">Stretch</span><b>Former Founder</b><em>6+ yrs needed · over-levelled</em></div>
+          <div class="fb__row fb__row--poor"><span class="fb__band fb__band--skip">Skip</span><b>Full Stack Engineer</b><em>US-only · region-locked</em></div></div></div>`;
       case 'signal': return `<div class="demo demo--signal" data-demo="signal"><span class="demo__label">The signal · one machine</span><div class="demo__grid"></div>
         <div class="sig"><svg class="sig__path" viewBox="0 0 300 140" preserveAspectRatio="none" aria-hidden="true"><path d="M6 124 C 70 120, 90 40, 150 64 S 240 112, 294 18"/></svg><i class="sig__dot"></i>
           <span class="sig__st sig__st--1"><em>01</em>Attract</span><span class="sig__st sig__st--2"><em>02</em>Convert</span><span class="sig__st sig__st--3"><em>03</em>Retain</span></div></div>`;
@@ -184,7 +189,7 @@
               <div class="opener__index"><span class="n">${esc(p.index)} / ${pad(D.products.length)}</span><i class="line"></i><span class="eyebrow eyebrow--muted">${esc(p.period)}</span></div>
               <div class="facts"><span class="chip ${KIND(p).cls}"><i class="dot"></i>${KIND(p).long}</span><span class="chip ${p.concept ? 'chip--warn' : 'chip--ok'}"><i class="dot"></i>${esc(p.status)}</span><span class="chip">${esc(p.platform)}</span></div>
             </div>
-            <div class="opener__titlewrap"><h2 class="opener__title" data-split>${esc(p.name)}</h2>${p.alias ? `<span class="opener__alias">${esc(p.alias)}</span>` : ''}</div>
+            <div class="opener__titlewrap"><h2 class="opener__title ${p.name.length > 12 ? 'is-long' : ''}" data-split>${esc(p.name)}</h2>${p.alias ? `<span class="opener__alias">${esc(p.alias)}</span>` : ''}</div>
             <p class="opener__kicker rv"><b>${esc(p.name)}</b> — ${esc(p.kicker)}.</p>
             <div class="opener__cols">
               <div class="opener__col rv"><h3 class="h4"><span class="eyebrow">01</span> Why the name</h3><p>${esc(p.meaning)}</p></div>
@@ -454,6 +459,12 @@
   $$('.demo--checkin').forEach((el) => {
     let timer = 0;
     $('.ci__btn', el)?.addEventListener('click', () => { clearTimeout(timer); el.classList.add('is-done'); timer = setTimeout(() => el.classList.remove('is-done'), 4200); });
+  });
+
+  // YC Hiring Radar: the chip dims the roles that cannot hire Jay, exactly like the real filter.
+  $$('.demo--fitband').forEach((el) => {
+    const b = $('.fb__chip', el);
+    b?.addEventListener('click', () => { const on = !el.classList.contains('is-hide'); el.classList.toggle('is-hide', on); b.setAttribute('aria-pressed', String(on)); });
   });
 
   /* ───────── spotlight on glass cards ───────── */

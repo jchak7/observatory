@@ -63,6 +63,8 @@ html.no-motion .rv { opacity: 1; transform: none; transition: none; }
   .reject .arrow { display: none; }
   .window__bar { height: 32px; }
   .opener__title { font-size: clamp(56px, 18vw, 120px); }
+  /* names longer than twelve characters (YC Hiring Radar) would push the phone column sideways at 18vw */
+  .opener__title.is-long { font-size: 12vw; }
   .hero__meta { gap: 16px 24px; }
   /* long status chips (up to 432px) are wider than a phone column: let them wrap instead of widening the opener grid or poking out of a card */
   .facts .chip, .card__chips .chip { max-width: 100%; height: auto; min-height: 28px; padding-block: 4px; white-space: normal; line-height: 1.3; }

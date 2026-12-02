@@ -1,6 +1,6 @@
 # Observatory — design portfolio
 
-A single-page, motion-driven design portfolio for ten products: **Hawkeye**, **HALO**, **Umbra**, **Pulse** — four internal Amazon Appstore & Fire TV tools — and six independent products built outside Amazon: **Cue** (in build, Stages A/B/C merged, shown from the running app on labelled fixture data), **Patchbay** and **Glassbox** (both open source on github.com/jchak7), **Elyxis** and **I’m Okay** (the two shipped mobile apps) and the **LeadShala** website. Every card and chapter carries a classification chip — "Amazon internal" or "Independent" — driven by `kind: 'independent'` in `data.js`.
+A single-page, motion-driven design portfolio for eleven products: **Hawkeye**, **HALO**, **Umbra**, **Pulse** — four internal Amazon Appstore & Fire TV tools — and seven independent products built outside Amazon: **Cue** (in build, Stages A/B/C merged, shown from the running app on labelled fixture data), **Patchbay** and **Glassbox** (both open source on github.com/jchak7), **Elyxis** and **I’m Okay** (the two shipped mobile apps), the **LeadShala** website and **YC Hiring Radar** (a personal job-search dashboard). Every card and chapter carries a classification chip — "Amazon internal" or "Independent" — driven by `kind: 'independent'` in `data.js`.
 Static site, no build step, no framework. Works offline (fonts and libraries are vendored).
 
 ## Open it
@@ -14,7 +14,7 @@ Double-clicking `index.html` also works (file://), but a server is safer for fon
 
 Keyboard: `1`–`9` chapters · `J` / `K` next / previous section · `T` top · `?` shortcuts.
 
-The **Index** shelf (the ten product cards) is a plain horizontal gallery: the page scrolls past it normally, and the cards move only when asked — the ‹ › paddles under the cards, a mouse drag, a swipe, Shift + wheel (or a sideways trackpad gesture), or ← → while a card has focus. A counter (`01–03 / 10`), a progress line and edge fades say where you are; the paddles disable at either end. It used to be a pinned section that turned vertical scrolling into sideways motion; that read as a broken page (Nov 27 2026), so it was removed.
+The **Index** shelf (the eleven product cards) is a plain horizontal gallery: the page scrolls past it normally, and the cards move only when asked — the ‹ › paddles under the cards, a mouse drag, a swipe, Shift + wheel (or a sideways trackpad gesture), or ← → while a card has focus. A counter (`01–03 / 10`), a progress line and edge fades say where you are; the paddles disable at either end. It used to be a pinned section that turned vertical scrolling into sideways motion; that read as a broken page (Nov 27 2026), so it was removed.
 
 ## Files
 
@@ -70,6 +70,7 @@ chapter's link is kept in view. Number keys reach chapters 1–9.
 - Elyxis: the app repo's own fidelity captures (`docs/render/`). Thirteen are the iOS bring-up walk on the iOS simulator with the fixture account (Aisha K.); the two report screens are an Android device against the live service (`shakedown-4`); the clinical PDF is page one of the built report on fixture data. Composite canvas-versus-build side-by-sides were deliberately not used — only single captures of the build.
 - I’m Okay: captured Dec 2 2026 from the app running locally — `apps/api` (Express, local Postgres, `NODE_ENV=development`) and `apps/web` (the Next.js build the Android and iOS shells load) — at the Pixel 9 viewport, 412 × 915 at 2×, dark theme, with one light capture. Data is a seeded demo household from `scripts/seed-imokay-demo.cjs` (fictional people, fake numbers, example.com emails); no real account was used. The Next.js dev badge is hidden in the capture script. Run `scripts/capture-imokay.py`, then export with `scripts/export-shots.py`.
 - LeadShala: captured Dec 2 2026 from the production build (`next build && next start`) at 1600 × 1000 at 2×, Chrome with SwiftShader so the WebGL scenes render headless (`scripts/capture-leadshala-home.py`, `scripts/capture-leadshala-pages.py`). The reviews page (reviewers' personal photos) and the case-study pages are left out on purpose.
+- YC Hiring Radar: the claude.ai artifact exported as one HTML file (data as of the 20 Sep 2026 scrape) and rendered locally with Playwright at 1440 × 900 at 2× (`scripts/capture-radar.py`); Google Fonts requests are served from local `@fontsource` files so the page renders in its own typefaces. The per-company status store is empty in the export, so the page reads “0 contacted”. Gmail drafts were not opened.
 
 - Hawkeye: captured live from the running app on `127.0.0.1:8000` (sign-in banner hidden), Nov 24 2026.
 - HALO: `halo/.agents/screenshots/` (screenshot-mode captures, v0.2.0).

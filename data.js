@@ -1148,7 +1148,7 @@ window.PORTFOLIO = {
       accent2: '88 199 255',
       glyph: 'elyxis',
       meaning:
-        'The build record does not say where the word came from; it does say what the mark means. The Iris is a chart of the verdict: scattered particles are your unknowns, and as evidence accumulates they condense into a ring of light. The arc length is the probability, and the gap that stays open is the uncertainty the product refuses to hide — so the ring never closes.',
+        'The project began in a folder called “A:B Testing”. The colon is the Unix PATH separator, so Python’s venv refused it and Node’s shims failed: a filesystem bug forced the rename. The mark carries the meaning instead. The Iris is a chart of the verdict: scattered particles are your unknowns, and as evidence accumulates they condense into a ring of light. The arc length is the probability, and the gap that stays open is the uncertainty the product refuses to hide — so the ring never closes.',
       plain:
         'You test one change — matcha instead of coffee, magnesium for sleep — over a length the AI protocol designer chooses. Each evening you give one five-second rating; wearables sync in the background; at the end Elyxis returns a Bayesian verdict in plain words — “likely helped, 78%” — with its honest range, and says “no clear effect” when that is the truth. The screens below are real captures: most from the iOS simulator during the iOS bring-up on the fixture account (Aisha K.), the 99% report from an Android device against the live service, and the clinical PDF as the build renders it.',
       brief:
@@ -1665,7 +1665,157 @@ window.PORTFOLIO = {
         { was: 'Prices on apps and websites', now: '“Quote after a call”; marketing keeps its published prices', why: 'Builds are scoped on a call; retainers are a known product.' },
         { was: 'Forms that quietly print to a server log', now: 'A visible “book a call instead” until delivery is configured', why: 'A visible fallback beats a black hole.' }
       ]
+    },
+
+    /* ───────────────────────── YC HIRING RADAR ───────────────────────── */
+    {
+      id: 'radar',
+      index: '11',
+      name: 'YC Hiring Radar',
+      kind: 'independent',
+      kicker: 'Every hiring YC company in one page, each role banded by whether it can actually hire me',
+      period: 'Aug – Sep 2026',
+      platform: 'Web dashboard · one HTML file',
+      status: 'Personal tool · data as of 20 Sep 2026',
+      accent: '242 102 37',
+      accent2: '63 178 127',
+      glyph: 'radar',
+      meaning:
+        'A radar sweeps a wide field and lights up only what is in range. That is the job: about 1,500 Y Combinator companies are hiring at any moment, and the page exists to show the few roles that fit, can be done from India and need no US visa, and to say plainly why the rest do not.',
+      plain:
+        'A searchable dashboard built from a scrape of the public YC directory: every hiring company, its open roles with salary, experience and visa terms, founders, careers page and, where one is published, a contact email. Each role gets one band (Apply now, Relocate, Stretch or Skip) with the reasons printed beside it. Each company gets a two-sentence opener written from its own job description, open GitHub issues a PR could start from, and Apply and Gmail-draft buttons. Nothing is sent from the page.',
+      brief:
+        'The question was where I could actually get hired. The first version tiered companies by fit and buried the answer: a quarter of every tier wanted six-plus years, and 231 new-grad roles never surfaced. The fix kept the tiers and added a band on every role, so the question is answered per job, not per company.',
+      facts: ['1,477 hiring companies', '6,151 roles indexed', 'One band per role', 'Drafts only · nothing auto-sends', 'Dark + light', 'One self-contained file'],
+      system: {
+        name: 'Radar',
+        display: 'Bricolage Grotesque',
+        displayFont: "'Bricolage Grotesque', Inter, sans-serif",
+        ui: 'Instrument Sans',
+        mono: 'JetBrains Mono',
+        colors: [
+          { name: 'Ground', hex: '#0E1116' },
+          { name: 'Panel', hex: '#151B23' },
+          { name: 'Panel 2', hex: '#1B222C' },
+          { name: 'Ink', hex: '#E9E6E0' },
+          { name: 'Muted', hex: '#8D96A2' },
+          { name: 'YC orange', hex: '#F26625' },
+          { name: 'Fits · ok', hex: '#3FB27F', role: 'emerald' },
+          { name: 'Info', hex: '#5A93FF' },
+          { name: 'Stretch · warn', hex: '#E3A008', role: 'amber' },
+          { name: 'Skip · bad', hex: '#E5484D', role: 'ruby' }
+        ],
+        notes: [
+          'One accent, borrowed from the directory it reads: YC orange marks the title’s full stop, the active filter and the company card’s edge. Everything that judges a role uses the four state colours instead: green fits, blue informs, amber stretches, red skips.',
+          'Numbers and machine words are set in JetBrains Mono: the stat strip, the batch, salary ranges, issue repos and every band label. Prose, including the tailored openers, is in Instrument Sans, so a reader can tell data from writing at a glance.',
+          'Light and dark are both complete token sets, chosen by the system setting. The light theme darkens every state colour so each one still passes contrast on paper white.'
+        ],
+        demo: 'fitband'
+      },
+      heroShot: 'assets/shots/radar/overview.jpg',
+      scenes: [
+        {
+          title: 'The radar, filtered to fit',
+          img: 'assets/shots/radar/overview.jpg',
+          what: 'The default view: Tier A (my lanes, remote worldwide, no visa needed), 78 companies and 102 roles out of 1,477 hiring.',
+          design: [
+            'The subtitle states the data’s age and sources before anything else: when the jobs were scraped, when the GitHub issues were last verified, and that the refresh only runs while the Mac is awake.',
+            'The stat strip is the filter’s result, not a dashboard ornament. Every chip and dropdown recounts it, down to “0 contacted”.',
+            'The tier legend sits under the toolbar in plain words, so A, B and D never have to be remembered.'
+          ]
+        },
+        {
+          title: 'One company, everything needed to act',
+          img: 'assets/shots/radar/company-card.jpg',
+          what: 'MixRank: the tailored opener, two roles banded Fits you, the apply channels, the founder, and a status and note row.',
+          design: [
+            'The opener is written from the company’s own job description and maps one real proof to the role. Under it, in italics, the fit check says where the claim is weak (here: probably over-qualified).',
+            'Each role row reads left to right as a decision: tier, band, title, salary, location, experience, then the visa line in green or red.',
+            'Where no address is published the card says so (“no address found: use founder LinkedIn”) instead of guessing one.'
+          ]
+        },
+        {
+          title: 'A lane at a time',
+          img: 'assets/shots/radar/lane-qa.jpg',
+          what: 'The QA/SDET lane chip: Anima’s Staff QA Engineer, banded Stretch because it asks for six-plus years.',
+          design: [
+            'Lane chips match the five kinds of role I apply for, so a session can stay in one lane.',
+            'The reasons are printed, not implied: “6+ yrs needed · remote worldwide · over-levelled for your 0–5 yrs”.',
+            'When the job description demands its own form, the apply button turns solid orange and says “REQUIRED form”.'
+          ]
+        },
+        {
+          title: 'A PR before the email',
+          img: 'assets/shots/radar/pr-issues.jpg',
+          what: 'The “can contribute a PR” filter: open, unassigned GitHub issues per company, with a lane tag where one matches my stack.',
+          design: [
+            'The issue block carries its own verification line: unassigned, checked on a stated date, dependency bumps removed.',
+            'Issues outside my stack are labelled “outside your stack” rather than hidden, so the list stays honest about how much of it is reachable.',
+            'Here Veryfi’s opener is flagged in amber as a weak fit; the page says so before I write to them.'
+          ]
+        },
+        {
+          title: 'Tier D — the relocation track',
+          img: 'assets/shots/radar/relocate.jpg',
+          what: 'Onsite roles kept only where the visa allows a move: Instacart’s iOS, front-end, infrastructure and Android roles, each banded Relocate.',
+          design: [
+            'Relocate gets its own band and colour, separate from Apply now, so a move abroad is never confused with a remote role.',
+            'Onsite roles marked US citizen or US visa only are left out entirely, however good the fit.'
+          ]
+        },
+        {
+          title: 'Filters that recount',
+          img: 'assets/shots/radar/filters.jpg',
+          what: 'Fits me, has GitHub and the AI/LLM lane together: five companies, five roles, three issues a PR could start from.',
+          design: [
+            'Active chips take the orange ring; everything else stays quiet, so the current question is readable from the toolbar alone.',
+            'The toolbar is sticky; the counts above it change with every click.'
+          ]
+        },
+        {
+          title: 'All companies',
+          img: 'assets/shots/radar/all-companies.jpg',
+          what: 'With the fit filter off: 1,547 companies, 6,151 roles, 224 published emails, 145 issues, 192 roles that fit.',
+          design: [
+            'The unfiltered view uses the same cards; nothing is redesigned for scale, only counted.',
+            'Delisted companies stay in the data with a badge rather than disappearing between refreshes.'
+          ]
+        },
+        {
+          title: 'Coverage, honestly',
+          img: 'assets/shots/radar/coverage.jpg',
+          what: 'The footer: what was collected, for how many companies, how each badge is scored, and what is still missing.',
+          design: [
+            'It states the gaps: emails were found for some companies and none were guessed, contact details for about 1,300 companies are still queued, unverified GitHub name matches were rejected.',
+            'Every badge on the page is defined here in one sentence, including what “Gmail draft” does: it opens a draft and sends nothing.'
+          ]
+        },
+        {
+          title: 'Light theme',
+          img: 'assets/shots/radar/light-theme.jpg',
+          what: 'The same MixRank card in the light theme, chosen from the system setting.',
+          design: [
+            'Paper white with warm panels; orange darkens to #E05A1B and every state colour is re-tuned for contrast on white.',
+            'Nothing changes but the tokens: same layout, same type, same reading order.'
+          ]
+        }
+      ],
+      more: ['Status and notes per company', 'Gmail draft composer', 'Copy for LinkedIn DMs', 'Apply-channel filter', 'Twice-daily scheduled refresh'],
+      motion: [
+        { name: 'Recount', spec: 'Every filter change recounts the stat strip immediately; there is no loading state because the data ships inside the page' },
+        { name: 'Sticky toolbar', spec: 'Search, tier, lanes and status stay pinned while the company cards scroll beneath' },
+        { name: 'Copy', spec: '⧉ Copy turns into a confirmed state, so a pasted opener is never in doubt' }
+      ],
+      rejected: [
+        { was: 'Tiers as the only answer', now: 'A band on every role: Apply now, Relocate, Stretch, Skip, with the reasons', why: '25–28% of every tier wanted six-plus years, and 231 “new grads ok” roles were never surfaced.' },
+        { was: 'Every fit role as a lead', now: '1,209 onsite US-citizen-only roles left out', why: 'A role that cannot legally hire me is not a lead, however good the fit.' },
+        { was: 'Guessed email addresses', now: 'Published addresses only; otherwise “use founder LinkedIn”', why: 'Most startups publish none, and a guessed address is a fabricated fact.' },
+        { was: 'Dropping or overselling poor-fit openers', now: '76 openers dimmed with a written fit note', why: 'The honest note is more useful than a confident pitch I could not back up.' },
+        { was: 'Removing delisted companies', now: 'Kept, with a badge', why: 'A delisting is information.' },
+        { was: 'Sending from the dashboard', now: 'Gmail drafts and a copy button; nothing auto-sends', why: 'Every message goes out by hand, after I have read it.' }
+      ]
     }
+
 
   ],
 
