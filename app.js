@@ -21,14 +21,26 @@
     cue: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V16A2.5 2.5 0 0 1 4 13.5z"/><path d="M8.5 11.5v-1M12 12.8v-3.6M15.5 11.5v-1"/></svg>',
     patchbay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="7" cy="8" r="2.6"/><circle cx="17" cy="16" r="2.6"/><path d="M7 10.6c0 5.2 10 .2 10 2.8"/></svg>',
     glassbox: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><rect x="9" y="9" width="6" height="6" rx="1.2" fill="currentColor" stroke="none"/></svg>',
+    elyxis: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3.5a8.5 8.5 0 1 1-7.6 4.7"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>',
+    imokay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.3-3 7.7-7 9.5-4-1.8-7-5.2-7-9.5V6z"/><path d="M8.6 12.2l2.3 2.3 4.6-4.8"/></svg>',
+    leadshala: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 18.5C8 18.5 9 9.5 14 7.5"/><circle cx="17.2" cy="6.4" r="2.6" fill="currentColor" stroke="none"/></svg>',
+    radar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.8" opacity=".6"/><path d="M12 12l6.3-6.3"/><circle cx="15.6" cy="9.1" r="1.3" fill="currentColor" stroke="none"/></svg>',
+    brain: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="12" cy="17.5" r="2.6" fill="currentColor" stroke="none"/><path d="M7.8 8.4l3 7M16.6 7.8l-3.4 7.6M8.2 7h7.6" opacity=".7"/></svg>',
     mark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9.5" opacity=".55"/><circle cx="12" cy="12" r="5.5" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3" opacity=".7"/></svg>'
   };
-  const AR = { hawkeye: '16 / 10', halo: '1600 / 1020', umbra: '16 / 10', pulse: '16 / 10', cue: '16 / 10', patchbay: '16 / 10', glassbox: '16 / 10' };
+  const AR = { hawkeye: '16 / 10', halo: '1600 / 1020', umbra: '16 / 10', pulse: '16 / 10', cue: '16 / 10', patchbay: '16 / 10', glassbox: '16 / 10', elyxis: '16 / 10', imokay: '16 / 10', leadshala: '16 / 10', radar: '16 / 10', brain: '16 / 10' };
   // Classification shown on every card and chapter: four products are internal tools built for Amazon Appstore & Fire TV
   // quality; the rest are independent, built outside Amazon on his own time.
   const KIND = (p) => p.kind === 'independent'
     ? { short: 'Independent', long: 'Independent product · built outside Amazon', cls: 'chip--ind' }
     : { short: 'Amazon internal', long: 'Internal tool · Amazon Appstore & Fire TV', cls: 'chip--int' };
+
+  // Phone products are shown on a stage inside the same window, like HALO's floater: the capture keeps its own
+  // proportions instead of being cropped to 16:10. frame: 'phone' (default for device: 'phone') or 'page' (a document).
+  const frameOf = (p, s) => s.frame || (p.device === 'phone' ? 'phone' : '');
+  const stage = (p, s, img, alt) => `<div class="phoneframe"><span class="pillframe__hint">${esc(s.hint || p.deviceHint || '')}</span>
+      <div class="phone ${frameOf(p, s) === 'page' ? 'phone--page' : ''}"><img src="${img}" alt="${alt}" loading="lazy" decoding="async"></div>
+      ${s.note ? `<p class="pillframe__note phoneframe__note">${esc(s.note)}</p>` : ''}</div>`;
 
   const luminance = (hex) => { const n = parseInt(hex.slice(1), 16); const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255; return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255; };
 
@@ -64,7 +76,7 @@
   function renderShelf() {
     $('#shelfTrack').innerHTML = D.products.map((p) => `
       <a class="card" href="#${p.id}" data-go="#${p.id}" style="--acc-rgb:${p.accent}">
-        <div class="card__shot"><img src="${p.heroShot}" alt="${esc(p.name)} — overview" decoding="async" draggable="false"></div>
+        <div class="card__shot ${p.device === 'phone' ? 'card__shot--phone' : ''}"><img src="${p.heroShot}" alt="${esc(p.name)} — overview" decoding="async" draggable="false"></div>
         <span class="card__go" aria-hidden="true">↓</span>
         <div class="card__head"><span class="card__glyph">${GLYPH[p.glyph]}</span><div class="card__name">${esc(p.name)}<small>${esc(p.index)} · ${esc(p.period)}</small></div></div>
         <p class="card__kicker">${esc(p.kicker)}</p>
@@ -127,6 +139,19 @@
             <div class="feed__btns"><button type="button" class="feed__approve">Approve</button><button type="button" class="feed__reject">Reject…</button><span class="feed__keys">↵ approve · esc reject</span></div></div>
           <div class="feed__done"><span class="feed__n">02</span><div><code class="feed__act">type "demo" into [1] <b>✓</b></code><p><b class="feed__you">You</b> approved this step.</p></div></div>
         </div></div>`;
+      case 'iris': return `<div class="demo demo--iris" data-demo="iris"><span class="demo__label">Verdict ring · never closes</span><div class="demo__grid"></div>
+        <div class="iris"><svg class="iris__ring" viewBox="0 0 140 140" aria-hidden="true"><defs><linearGradient id="irisG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#58C7FF"/><stop offset=".5" stop-color="#5E6BFF"/><stop offset="1" stop-color="#A06BFF"/></linearGradient></defs>
+            <circle class="iris__track" cx="70" cy="70" r="58"/><circle class="iris__arc" cx="70" cy="70" r="58" pathLength="100" stroke="url(#irisG)"/></svg>
+          <div class="iris__core"><b class="iris__pct" data-count="78">0%</b><small>probability</small></div></div>
+        <div class="iris__chip">Likely helped</div>
+        <div class="iris__range"><span>Honest range · +0.4 to +2.1 points</span><i class="iris__band"><b></b><em></em></i><span class="iris__ends"><em>made it worse</em><em>zero</em><em>helped</em></span></div></div>`;
+      case 'checkin': return `<div class="demo demo--checkin" data-demo="checkin"><span class="demo__label">Daily check-in · tap it</span><div class="demo__grid"></div>
+        <div class="ci"><span class="ci__status"><i></i>Protection active</span>
+          <div class="ci__pending"><b>Time to check in</b><p>Let your family know you're okay. One tap is all it takes.</p><button type="button" class="ci__btn">✓ Tap to log</button></div>
+          <div class="ci__done"><b><span class="ci__shield">${GLYPH.imokay}</span>All clear today</b><p>Your family knows you're safe. Next check-in tomorrow, 08:30.</p></div></div></div>`;
+      case 'signal': return `<div class="demo demo--signal" data-demo="signal"><span class="demo__label">The signal · one machine</span><div class="demo__grid"></div>
+        <div class="sig"><svg class="sig__path" viewBox="0 0 300 140" preserveAspectRatio="none" aria-hidden="true"><path d="M6 124 C 70 120, 90 40, 150 64 S 240 112, 294 18"/></svg><i class="sig__dot"></i>
+          <span class="sig__st sig__st--1"><em>01</em>Attract</span><span class="sig__st sig__st--2"><em>02</em>Convert</span><span class="sig__st sig__st--3"><em>03</em>Retain</span></div></div>`;
     }
     return '';
   }
@@ -142,9 +167,10 @@
           <div class="typespec__row is-mono"><em>Data</em><b>${esc(sys.mono)} · 0123 ASIN</b></div></div></div>`;
       const shots = p.scenes.map((s, i) => s.frame === 'pill'
         ? `<div class="shot ${i === 0 ? 'is-active' : ''}" data-i="${i}"><div class="pillframe"><span class="pillframe__hint">display edge · always on top</span><img src="${s.img}" alt="${esc(s.title)}" loading="lazy" decoding="async"><i class="pillframe__edge"></i><p class="pillframe__note"><b>80 × 168 px</b> — docked to the display edge, always on top. Click it and the dashboard opens; close the dashboard and it collapses back.</p></div></div>`
+        : ['phone', 'page'].includes(frameOf(p, s)) ? `<div class="shot ${i === 0 ? 'is-active' : ''}" data-i="${i}">${stage(p, s, s.img, `${esc(p.name)} — ${esc(s.title)}`)}</div>`
         : `<div class="shot ${s.tall ? 'is-tall' : ''} ${s.fit === 'contain' ? 'is-contain' : ''} ${i === 0 ? 'is-active' : ''}" data-i="${i}"><img src="${s.img}" alt="${esc(p.name)} — ${esc(s.title)}" loading="lazy" decoding="async"></div>`).join('');
       const steps = p.scenes.map((s, i) => `<article class="step ${i === 0 ? 'is-active' : ''}" data-i="${i}">
-          <figure class="step__shot ${s.frame === 'pill' ? 'is-pill' : ''}"><img src="${s.img}" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="step__shot ${s.frame === 'pill' ? 'is-pill' : ''} ${['phone', 'page'].includes(frameOf(p, s)) ? 'is-phone' : ''}"><img src="${s.img}" alt="" loading="lazy" decoding="async"></figure>
           <div class="step__n"><i></i>${pad(i + 1)} / ${pad(p.scenes.length)}</div>
           <h4>${esc(s.title)}</h4><p class="step__what">${esc(s.what)}</p>
           <ul class="step__design">${s.design.map((d) => `<li>${esc(d)}</li>`).join('')}</ul></article>`).join('');
@@ -167,7 +193,7 @@
             </div>
             <ul class="facts rv">${p.facts.map((f) => `<li class="chip chip--ch">${esc(f)}</li>`).join('')}</ul>
           </header>
-          <figure class="heroshot">${windowFrame(`<img src="${p.heroShot}" alt="${esc(p.name)} — key screen" loading="${pi === 0 ? 'eager' : 'lazy'}" decoding="async">`, `<b>${esc(p.name)}</b> — ${p.concept ? 'key board · design intent' : 'key screen'}`, 'window--hero', AR[p.id], !!p.concept)}</figure>
+          <figure class="heroshot">${windowFrame(p.device === 'phone' ? stage(p, p.scenes.find((x) => x.img === p.heroShot) || {}, p.heroShot, `${esc(p.name)} — key screen`) : `<img src="${p.heroShot}" alt="${esc(p.name)} — key screen" loading="${pi === 0 ? 'eager' : 'lazy'}" decoding="async">`, `<b>${esc(p.name)}</b> — ${p.concept ? 'key board · design intent' : 'key screen'}`, 'window--hero', AR[p.id], !!p.concept)}</figure>
 
           <section class="system" aria-label="${esc(p.name)} design system">
             <div class="section__head rv"><span class="eyebrow">Design system</span><h3 class="h2">${esc(sys.name)}</h3></div>
@@ -390,6 +416,12 @@
         timer = setTimeout(step, 600);
       }
     }
+    if (kind === 'iris') {
+      const v = $('.iris__pct', el); const target = +v.dataset.count;
+      el.classList.add('is-drawn');
+      if (reduce || !G) { v.textContent = target + '%'; }
+      else { const o = { n: 0 }; G.to(o, { n: target, duration: 1.4, ease: 'expo.out', onUpdate: () => { v.textContent = Math.round(o.n) + '%'; } }); }
+    }
     if (!reduce) {
       const pill = $('.demo__pill', el); const seg = $('.pulse__seg', el);
       const cycle = (ctrl, attr) => { if (!ctrl) return; let i = 0; setInterval(() => { i = (i + 1) % 3; ctrl.dataset.on = i; $$('span', ctrl).forEach((s, k) => s.classList.toggle('is-on', k === i)); }, 2600); };
@@ -416,6 +448,12 @@
     };
     $('.feed__approve', el)?.addEventListener('click', () => settle('is-approved', 'is-run', 'working', '<b class="feed__you">You</b> approved this step.'));
     $('.feed__reject', el)?.addEventListener('click', () => settle('is-rejected', 'is-run', 'working', '<b class="feed__you">You</b> said: “use the direct URL instead of the pager.” The agent adapts.'));
+  });
+
+  // I'm Okay check-in: one tap turns the pending card into the all-clear card; it comes back so it can be tried again.
+  $$('.demo--checkin').forEach((el) => {
+    let timer = 0;
+    $('.ci__btn', el)?.addEventListener('click', () => { clearTimeout(timer); el.classList.add('is-done'); timer = setTimeout(() => el.classList.remove('is-done'), 4200); });
   });
 
   /* ───────── spotlight on glass cards ───────── */
@@ -455,7 +493,20 @@
     root.style.setProperty('--ch-rgb', a); root.style.setProperty('--ch2-rgb', b);
     if (window.AURORA) AURORA.setColors(a, b);
     $$('.nav__link').forEach((l) => l.classList.toggle('is-active', l.dataset.id === id));
+    keepActiveInView();
   }
+  // With twelve chapters the link row can scroll inside the pill: fade the edge that has more, and keep the active
+  // chapter's link in view (horizontal scroll of the row only — the page itself never moves).
+  const links = $('.nav__links');
+  function navEdges() { if (!links) return; const max = links.scrollWidth - links.clientWidth; links.classList.toggle('has-more-l', links.scrollLeft > 4); links.classList.toggle('has-more-r', links.scrollLeft < max - 4); }
+  function keepActiveInView() {
+    if (!links) return; const a = $('.nav__link.is-active', links); if (!a) return navEdges();
+    const l = a.offsetLeft, r = l + a.offsetWidth;
+    if (l < links.scrollLeft + 24) links.scrollTo({ left: Math.max(0, l - 24), behavior: reduce ? 'auto' : 'smooth' });
+    else if (r > links.scrollLeft + links.clientWidth - 24) links.scrollTo({ left: r - links.clientWidth + 24, behavior: reduce ? 'auto' : 'smooth' });
+    navEdges();
+  }
+  links?.addEventListener('scroll', navEdges, { passive: true }); addEventListener('resize', navEdges); navEdges();
   if (G) {
     $$('.chapter').forEach((ch) => ScrollTrigger.create({ trigger: ch, start: 'top 55%', end: 'bottom 55%',
       onEnter: () => setAccent(ch.dataset.accent, ch.dataset.accent2, ch.id), onEnterBack: () => setAccent(ch.dataset.accent, ch.dataset.accent2, ch.id),
